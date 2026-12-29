@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import random
+import sys
 import time
 import requests
 from datetime import datetime
@@ -23,7 +24,12 @@ from notifier import send as notify_send
 DEBUG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug")
 
 # ==================== 用户配置 ====================
-TIEBA_COOKIE = os.environ.get("TIEBA_COOKIE", "")
+TIEBA_COOKIE = "\n".join(dict.fromkeys(
+    line.strip()
+    for value in (os.environ.get("TIEBA_COOKIE", ""), os.environ.get("TIEBA_COOKIE_1", ""))
+    for line in value.splitlines()
+    if line.strip()
+))
 
 
 def create_session(cookie: str) -> requests.Session:
@@ -269,15 +275,15 @@ def build_report(stats: Dict, user_name: str, details: List[Dict]) -> str:
     return "\n".join(lines)
 
 
-def main() -> Dict:
-    """主流程"""
-    cookie_dict = {item.split("=")[0]: item.split("=")[1] for item in TIEBA_COOKIE.split("; ") if "=" in item}
+def main(cookie: str) -> Dict:
+    """签到一个账号。"""
+    cookie_dict = {item.split("=")[0]: item.split("=")[1] for item in cookie.split("; ") if "=" in item}
     bduss = cookie_dict.get("BDUSS", "")
     if not bduss:
         log_error("Cookie 中未找到 BDUSS，请检查配置")
         return {"user_name": "未知", "stats": {"total": 0, "success": 0, "exist": 0, "shield": 0, "error": 0}, "details": []}
 
-    session = create_session(TIEBA_COOKIE)
+    session = create_session(cookie)
 
     tbs, user_name = get_user_info(session)
     if not tbs:
@@ -298,7 +304,17 @@ def main() -> Dict:
 
 
 if __name__ == "__main__":
-    result = main()
-    if result:
-        report = build_report(result["stats"], result["user_name"], result["details"])
-        notify_send("📢 百度贴吧 签到报告", report)
+    cookies = [item.strip() for item in TIEBA_COOKIE.splitlines() if item.strip()]
+    if not cookies:
+        log_error("未配置 TIEBA_COOKIE，多账号请每行填写一个 Cookie")
+        sys.exit(1)
+    failed = 0
+    for index, cookie in enumerate(cookies, 1):
+        log_info(f"===== 账号 {index}/{len(cookies)} =====")
+        result = main(cookie)
+        if not result or not result.get("user_name") or result["user_name"] == "登录失败":
+            failed += 1
+        if result:
+            report = build_report(result["stats"], result["user_name"], result["details"])
+            notify_send(f"📢 百度贴吧 账号{index} 签到报告", report)
+    sys.exit(1 if failed else 0)

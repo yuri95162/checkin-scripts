@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Qoder 每日签到 · 领取每日赠送积分（账号 2）
+ * Qoder 每日签到 · 领取每日赠送积分（支持多个账号）
  * 建议 cron：10 10 * * *（时区 Asia/Shanghai）
  * 备注：每天 10:00 后活动才开放，cron 别早于 10:05
  * 依赖：无（只用 Node 内置模块，Node >= 16 即可，青龙直接跑）
@@ -10,17 +10,45 @@
 const https = require('https');
 const crypto = require('crypto');
 
-const NAME = 'qoder_2';
+const NAME = process.env.CHECKIN_ACCOUNT_LABEL || 'qoder';
 
 // 通过环境变量提供配置，见 .env.example
-const CRED = (() => {
+function loadAccounts() {
+  const raw = process.env.CHECKIN_QODER || '';
   let config;
-  try { config = JSON.parse(process.env.CHECKIN_QODER_2 || 'null'); } catch {}
-  if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    throw new Error('请在环境变量 CHECKIN_QODER_2 中配置 JSON 对象，参见 .env.example');
+  try { config = raw ? JSON.parse(raw) : null; } catch { throw new Error('CHECKIN_QODER 不是有效 JSON'); }
+  // 兼容旧版 CHECKIN_QODER_2 / _3 配置。
+  if (!Array.isArray(config)) {
+    const accounts = config && typeof config === 'object' ? [config] : [];
+    for (const key of ['CHECKIN_QODER_2', 'CHECKIN_QODER_3']) {
+      if (!process.env[key]) continue;
+      try { accounts.push(JSON.parse(process.env[key])); }
+      catch { throw new Error(key + ' 不是有效 JSON'); }
+    }
+    if (accounts.length) config = accounts;
   }
+  if (Array.isArray(config)) {
+    if (!config.length || config.length > 50 || config.some(x => !x || typeof x !== 'object' || Array.isArray(x))) {
+      throw new Error('CHECKIN_QODER 应是 1 至 50 个 JSON 账号对象');
+    }
+    const { spawnSync } = require('child_process');
+    let failed = false;
+    for (let i = 0; i < config.length; i++) {
+      const account = config[i];
+      const label = String(account.name || ('账号' + (i + 1)));
+      console.log('===== ' + label + ' =====');
+      const child = spawnSync(process.execPath, [__filename], {
+        env: { ...process.env, CHECKIN_QODER: JSON.stringify(account), CHECKIN_ACCOUNT_LABEL: label },
+        stdio: 'inherit'
+      });
+      if (child.error || child.status !== 0) failed = true;
+    }
+    process.exit(failed ? 1 : 0);
+  }
+  if (!config || typeof config !== 'object') throw new Error('CHECKIN_QODER 未配置账号');
   return config;
-})();
+}
+const CRED = loadAccounts();
 
 // ===== 极简 https 客户端（无第三方依赖） =====
 function req(method, url, headers, body) {

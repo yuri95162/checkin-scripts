@@ -122,7 +122,7 @@ MAKEUP_TASK_FROM = "egg_checkin_makeup_task"
 MAX_MAKEUP_STEPS = 60
 
 # tasksave 的请求签名盐；百度改算法时本模块会整体失效，不影响签到主流程
-TASK_SIGN_SALT = __import__("os").environ["CHECKIN_BAIDUWANGPAN_1_TASK_SIGN_SALT"]
+TASK_SIGN_SALT = (os.environ.get("BAIDU_TASK_SIGN_SALT") or os.environ.get("CHECKIN_BAIDUWANGPAN_1_TASK_SIGN_SALT") or os.environ.get("CHECKIN_BAIDUWANGPAN_2_TASK_SIGN_SALT") or "").strip()
 
 TASK_TYPE_DAILY_QUESTION = 169
 TASK_TYPE_AD = 70
@@ -195,13 +195,16 @@ def env_int(name, default):
 
 
 def load_config():
-    """从环境变量读取全部配置；青龙只需配 BAIDU_COOKIE 一项即可跑。"""
+    """从一个多行变量读取多个账号；旧变量只作迁移兼容。"""
     timeout = env_int("BAIDU_TIMEOUT", 15)
     if timeout < 5 or timeout > 120:
         print("⚠️  BAIDU_TIMEOUT 超出 5-120，改用 15")
         timeout = 15
     return {
-        "cookie": (os.environ.get("BAIDU_COOKIE_1") or "").strip(),
+        "cookie": (os.environ.get("BAIDU_COOKIE") or "").strip() or "\n".join(
+            value.strip() for key in ("BAIDU_COOKIE_1", "BAIDU_COOKIE_2")
+            if (value := os.environ.get(key, "").strip())
+        ),
         "cuid": (os.environ.get("BAIDU_CUID") or "").strip(),
         "timeout": timeout,
         "ua": (os.environ.get("BAIDU_UA") or "").strip() or DEFAULT_UA,
@@ -2062,13 +2065,13 @@ def main():
     if source is None:
         source = config["try_source"] or "points"
     if not config["cookie"]:
-        message = """❌ 未找到 BAIDU_COOKIE_1 环境变量
+        message = """❌ 未找到 BAIDU_COOKIE 环境变量
 
 🔧 获取方法：
 1. 浏览器打开 https://pan.baidu.com/ 并登录
 2. F12 → Network → 刷新页面
 3. 找到任意请求的 Request Headers，复制完整 Cookie
-4. 青龙面板 → 环境变量 → 新增 BAIDU_COOKIE_1
+4. 青龙面板 → 环境变量 → 新增 BAIDU_COOKIE
 """
         print(message)
         notify_user("百度网盘签到失败", message)

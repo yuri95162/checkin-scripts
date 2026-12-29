@@ -1,14 +1,14 @@
 # 任务与配置速查
 
-路径相对于仓库根目录。表中列出主要变量，完整字段见 [配置模板](../.env.example) 和对应脚本。表格中的多个独立变量要分别添加。JSON 变量请将整个对象作为单个值粘贴到面板，去掉外层单引号，保留内部双引号。空值仅用于示意，请勿把整份模板作为全局配置导入。
+路径相对于仓库根目录。表中列出主要变量，完整字段见 [配置模板](../.env.example) 和对应脚本。每个服务只添加一个任务；同一服务的多个账号在该任务对应的一个环境变量里配置。JSON 变量请将整个对象或数组作为单个值粘贴到面板，去掉外层单引号，保留内部双引号。空值仅用于示意，请勿把整份模板作为全局配置导入。
 
 ## 社区与网盘
 
 | 入口 | 主要变量 | 说明 |
 | --- | --- | --- |
 | [绿联云](../checkin/ugnas_checkin.py) | `UGNAS_COOKIE` | 多账号用换行或 `&&` 分隔 |
-| [百度网盘 1](../checkin/baiduwangpan_1.py) · [2](../checkin/baiduwangpan_2.py) | `BAIDU_COOKIE_1` 或 `BAIDU_COOKIE_2` | 同时提供对应编号的 `CHECKIN_BAIDUWANGPAN_1_TASK_SIGN_SALT` 或 `CHECKIN_BAIDUWANGPAN_2_TASK_SIGN_SALT` |
-| [贴吧](../QinglongScripts/Tieba.py) · [独立账号](../custom/Tieba_account1.py) | `TIEBA_COOKIE` 或 `TIEBA_COOKIE_1` | 另见模板内三个 `CHECKIN_TIEBA_` 参数，保留同目录辅助模块 |
+| [百度网盘](../checkin/baiduwangpan.py) | `BAIDU_COOKIE`、`BAIDU_TASK_SIGN_SALT` | 多个 Cookie 放在同一变量内，每行一个账号 |
+| [百度贴吧](../QinglongScripts/Tieba.py) | `TIEBA_COOKIE` | 多个 Cookie 放在同一变量内，每行一个账号；签名参数见模板 |
 
 ## AI 与开发工具
 
@@ -16,9 +16,9 @@
 | --- | --- | --- |
 | [ChatGLM](../checkin/chatglm.py) | `CHATGLM_TOKEN`、`CHATGLM_REFRESH_TOKEN`、`CHECKIN_CHATGLM_SIGN_SECRET` | 刷新缓存保存在本机 |
 | [ima](../checkin/ima.py) | `IMA_UID`、`IMA_GUID`、`IMA_REFRESH_TOKEN` | 账号类型见脚本 |
-| [搭子](../checkin/dumate.js) · [2](../checkin/dumate_2.js) · [3](../checkin/dumate_3.js) | `CHECKIN_DUMATE`、`CHECKIN_DUMATE_2`、`CHECKIN_DUMATE_3` | 每个入口对应一个 JSON 对象 |
+| [百度搭子 DuMate](../checkin/dumate.js) | `CHECKIN_DUMATE` | 一个 JSON 数组，每个账号一个对象，可用 `name` 标注账号 |
 | [MiniMax](../checkin/minimax_cn.js) | `CHECKIN_MINIMAX_CN` | JSON |
-| [Qoder 2](../checkin/qoder_2.js) · [3](../checkin/qoder_3.js) | `CHECKIN_QODER_2`、`CHECKIN_QODER_3` | 分别配置 JSON |
+| [Qoder](../checkin/qoder.js) | `CHECKIN_QODER` | 一个 JSON 数组，每个账号一个对象，可用 `name` 标注账号 |
 | [TeleAgent](../checkin/teleagent_cn.js) | `CHECKIN_TELEAGENT_CN` | JSON |
 | [Trae](../checkin/trae_cn.js) | `CHECKIN_TRAE_CN` | JSON，设备密钥仅保存在个人环境 |
 | WorkBuddy [国际版](../checkin/workbuddy_ai.js) · [国内版](../checkin/workbuddy_cn.js) | `CHECKIN_WORKBUDDY_AI`、`CHECKIN_WORKBUDDY_CN` | 按站点选择 JSON |
@@ -56,3 +56,18 @@ npm install --no-save --package-lock=false got@11 tough-cookie crypto-js tunnel
 2. 提示缺变量时，核对变量作用范围、编号和 JSON 格式。不要打印完整环境变量。
 3. 遇到登录过期时，用自己的账号重新登录，并更新面板里的相应凭据。
 4. 遇到限流时暂停重试，检查组合任务、单项任务与多个定时计划是否重复。
+
+## 多账号配置
+
+百度网盘和贴吧使用单个环境变量承载多个账号 Cookie，每行一个 Cookie。DuMate 和 Qoder 使用 JSON 数组，字段结构可直接参考[配置模板](../.env.example)。每个服务只建立一个定时任务，脚本会依次处理数组中的账号，并在日志里显示账号名称或序号。
+
+例如，DuMate 的配置形状如下；请在面板中替换为自己的账号值：
+
+```json
+[
+  {"name":"主账号","cookie":"","csrf":"","pcVersion":"1.0.104","brand":"DuMate","brandVersion":"1.0.104","deviceVersion":"Windows 10"},
+  {"name":"备用账号","cookie":"","csrf":"","pcVersion":"1.0.104","brand":"DuMate","brandVersion":"1.0.104","deviceVersion":"Windows 10"}
+]
+```
+
+从旧版升级时，DuMate 仍会读取 `CHECKIN_DUMATE_2` / `_3`，Qoder 仍会读取 `CHECKIN_QODER_2` / `_3`；后续可把这些账号迁移到新的数组变量。

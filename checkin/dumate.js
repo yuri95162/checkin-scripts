@@ -11,17 +11,45 @@
 
 const https = require('https');
 
-const NAME = 'dumate';
+const NAME = process.env.CHECKIN_ACCOUNT_LABEL || 'dumate';
 
 // 通过环境变量提供配置，见 .env.example
-const CRED = (() => {
+function loadAccounts() {
+  const raw = process.env.CHECKIN_DUMATE || '';
   let config;
-  try { config = JSON.parse(process.env.CHECKIN_DUMATE || 'null'); } catch {}
-  if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    throw new Error('请在环境变量 CHECKIN_DUMATE 中配置 JSON 对象，参见 .env.example');
+  try { config = raw ? JSON.parse(raw) : null; } catch { throw new Error('CHECKIN_DUMATE 不是有效 JSON'); }
+  // 兼容旧版的 CHECKIN_DUMATE_2 / _3，升级后可先不改面板里的旧变量。
+  if (!Array.isArray(config)) {
+    const accounts = config && typeof config === 'object' ? [config] : [];
+    for (const key of ['CHECKIN_DUMATE_2', 'CHECKIN_DUMATE_3']) {
+      if (!process.env[key]) continue;
+      try { accounts.push(JSON.parse(process.env[key])); }
+      catch { throw new Error(key + ' 不是有效 JSON'); }
+    }
+    if (accounts.length) config = accounts;
   }
+  if (Array.isArray(config)) {
+    if (!config.length || config.length > 50 || config.some(x => !x || typeof x !== 'object' || Array.isArray(x))) {
+      throw new Error('CHECKIN_DUMATE 应是 1 至 50 个 JSON 账号对象');
+    }
+    const { spawnSync } = require('child_process');
+    let failed = false;
+    for (let i = 0; i < config.length; i++) {
+      const account = config[i];
+      const label = String(account.name || ('账号' + (i + 1)));
+      console.log('===== ' + label + ' =====');
+      const child = spawnSync(process.execPath, [__filename], {
+        env: { ...process.env, CHECKIN_DUMATE: JSON.stringify(account), CHECKIN_ACCOUNT_LABEL: label },
+        stdio: 'inherit'
+      });
+      if (child.error || child.status !== 0) failed = true;
+    }
+    process.exit(failed ? 1 : 0);
+  }
+  if (!config || typeof config !== 'object') throw new Error('CHECKIN_DUMATE 未配置账号');
   return config;
-})();
+}
+const CRED = loadAccounts();
 
 const HOST = 'https://console.bce.baidu.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) DuMate/' + CRED.pcVersion + ' Chrome/150.0.7871.114 Electron/43.1.1 Safari/537.36';
