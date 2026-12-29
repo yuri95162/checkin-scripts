@@ -13,3 +13,27 @@
 *.pyc
 node_modules/
 logs/
+
+# 运行时凭据、调试记录与本地状态
+WORKBUDDY_ACCESS_TOKEN.txt
+ck.txt
+qmkey_*.txt
+box.dat
+*.p12
+*.pfx
+*.har
+*.session
+*.env
+*.env.*
+!.env.example
+*.bak
+*.tar*
+*.rar
+*.csv
+*.local
+.venv/
+venv/
+__pycache__/
+.DS_Store
+.vscode/
+.idea/

@@ -21,7 +21,7 @@ cron: 5 8 * * *
 不依赖任何同目录辅助模块；青龙 cron 只跑本文件即可。凭证放 /ql/data/qqmusic/ck.txt（chmod 600）。
 
 青龙任务命令：
-  task qqmusic_checkin/qqmusic_checkin.py
+  task checkin/qqmusic_checkin.py
 
 环境变量：
   QQMUSIC_CK          必填。多账号换行，每行 `uin#qm_keyst` 或 `备注#uin#qm_keyst`
@@ -76,7 +76,7 @@ API_MINA = os.environ.get("QQMUSIC_API_MINA") or "https://u.y.qq.com/cgi-bin/mus
 UA_WEB = "QQMusic 20090008(android 15)"
 UA_MINA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 "
            "(KHTML, like Gecko) MicroMessenger/8.0 miniProgram")
-MINA_APPID = os.environ.get("QQMUSIC_MINA_APPID") or "wxada7aab80ba27074"
+MINA_APPID = os.environ.get("QQMUSIC_MINA_APPID", "").strip()
 
 # 活动 ID：腾讯会换，抓包拿到新值时用环境变量覆盖，不必改代码
 COIN_SIGN_ACT_ID = os.environ.get("QQMUSIC_COIN_ACT_ID") or "Z25hHGi"
@@ -789,6 +789,8 @@ class QMClient:
         }, req_key, method)
 
     def _mina_comm(self) -> dict:
+        if not MINA_APPID:
+            raise ValueError("小程序任务需要配置 QQMUSIC_MINA_APPID")
         return {
             "uin": int(self.uin), "authst": self.key, "mina": 1,
             "appid": MINA_APPID, "ct": 29, "cv": 0, "format": "json",
