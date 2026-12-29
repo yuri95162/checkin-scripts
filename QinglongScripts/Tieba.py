@@ -42,7 +42,7 @@ def create_session(cookie: str) -> requests.Session:
         "Accept-Encoding": "gzip, deflate",
         "Cache-Control": "no-cache",
     })
-    cookie_dict = {item.split("=")[0]: item.split("=")[1] for item in cookie.split("; ") if "=" in item}
+    cookie_dict = {item.split("=", 1)[0].strip(): item.split("=", 1)[1] for item in cookie.split(";") if "=" in item}
     requests.utils.add_dict_to_cookiejar(session.cookies, cookie_dict)
     return session
 
@@ -110,7 +110,7 @@ def save_debug_data(forum_name: str, request_data: Dict, response_data: Dict, er
 def get_user_info(session: requests.Session) -> tuple:
     """获取用户登录信息，返回 (tbs, user_name) 或 (False, 错误信息)"""
     try:
-        result = request(session, "http://tieba.baidu.com/dc/common/tbs")
+        result = request(session, "https://tieba.baidu.com/dc/common/tbs")
         if result.get("is_login", 0) == 0:
             return False, "登录失败，Cookie 异常"
         tbs = result.get("tbs", "")
@@ -129,7 +129,7 @@ def get_favorite(session: requests.Session, bduss: str) -> List[Dict]:
     """获取用户关注的贴吧列表，包含等级信息"""
     forums = []
     page_no = 1
-    like_url = "http://c.tieba.baidu.com/c/f/forum/like"
+    like_url = "https://c.tieba.baidu.com/c/f/forum/like"
 
     while True:
         data = encode_data({
@@ -213,7 +213,7 @@ def sign_forums(session: requests.Session, bduss: str, forums: List[Dict], tbs: 
             data.update({"BDUSS": bduss, "fid": forum_id, "kw": forum_name, "tbs": tbs, "timestamp": str(int(time.time()))})
             data = encode_data(data)
 
-            result = request(session, "http://c.tieba.baidu.com/c/c/forum/sign", "post", data)
+            result = request(session, "https://c.tieba.baidu.com/c/c/forum/sign", "post", data)
             error_code = result.get("error_code", "")
             rank = None
 
@@ -277,7 +277,7 @@ def build_report(stats: Dict, user_name: str, details: List[Dict]) -> str:
 
 def main(cookie: str) -> Dict:
     """签到一个账号。"""
-    cookie_dict = {item.split("=")[0]: item.split("=")[1] for item in cookie.split("; ") if "=" in item}
+    cookie_dict = {item.split("=", 1)[0].strip(): item.split("=", 1)[1] for item in cookie.split(";") if "=" in item}
     bduss = cookie_dict.get("BDUSS", "")
     if not bduss:
         log_error("Cookie 中未找到 BDUSS，请检查配置")
@@ -311,10 +311,13 @@ if __name__ == "__main__":
     failed = 0
     for index, cookie in enumerate(cookies, 1):
         log_info(f"===== 账号 {index}/{len(cookies)} =====")
-        result = main(cookie)
-        if not result or not result.get("user_name") or result["user_name"] == "登录失败":
-            failed += 1
-        if result:
+        try:
+            result = main(cookie)
+            if not result["stats"]["total"] or result["stats"]["error"]:
+                failed += 1
             report = build_report(result["stats"], result["user_name"], result["details"])
-            notify_send(f"📢 百度贴吧 账号{index} 签到报告", report)
+            notify_send(f"百度贴吧 账号{index} 签到报告", report)
+        except Exception as exc:
+            failed += 1
+            log_error(f"账号 {index} 执行或通知异常 ({type(exc).__name__})")
     sys.exit(1 if failed else 0)

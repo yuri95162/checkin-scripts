@@ -7,8 +7,8 @@ import sys
 import urllib.error
 import urllib.request
 
-API_BASE = os.environ["DAIDAI_API_BASE"].rstrip("/")
-TOKEN = os.environ["DAIDAI_TOKEN"]
+API_BASE = os.getenv("DAIDAI_API_BASE", "").strip().rstrip("/")
+TOKEN = os.getenv("DAIDAI_TOKEN", "").strip()
 SUMMARY_SCRIPT = "daily_summary.py"
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -42,6 +42,9 @@ def parse_time(value):
 
 
 def main():
+    if not API_BASE or not TOKEN:
+        print("请从呆呆面板运行，需要 DAIDAI_API_BASE 和 DAIDAI_TOKEN", file=sys.stderr)
+        return 2
     result = api("GET", "/tasks?page=1&page_size=200") or {}
     tasks = result.get("data") if isinstance(result, dict) else result
     if not isinstance(tasks, list):

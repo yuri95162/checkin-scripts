@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![Node](https://img.shields.io/badge/Node.js-22%2B-43853D) [![呆呆面板](https://img.shields.io/badge/呆呆面板-DaiDai-5263DF)](docs/daidai.md) ![青龙](https://img.shields.io/badge/青龙-定时任务-087B75)
 
-为呆呆面板、青龙面板和本地运行整理的签到、积分查询与通知脚本。每个服务保留一个任务入口，多账号在同一个任务配置中管理。
+为呆呆面板、青龙面板和本地运行整理的签到、积分查询与通知脚本。支持多账号的脚本只需建立一个任务。详见[配置与迁移](docs/tasks.md)和[更新记录](CHANGELOG.md)。
 
 [呆呆面板部署](docs/daidai.md) · [全部任务与变量](docs/tasks.md) · [配置模板](.env.example) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [来源与许可](NOTICE.md)
 
@@ -80,10 +80,10 @@ python -m pip install -r requirements.txt
 python checkin/ugnas_checkin.py
 ```
 
-大部分独立 JavaScript 脚本只用 Node 内置模块。例如设置好 `CHECKIN_DUMATE` 后执行 `node checkin/dumate.js`。什么值得买系列需另装依赖，见任务表。
+大部分独立 JavaScript 脚本只用 Node 内置模块。例如设置好 `CHECKIN_DUMATE` 后执行 `node checkin/dumate.js`。什么值得买系列请在仓库根目录运行 `npm ci --ignore-scripts`。
 
 > [!IMPORTANT]
-> 每个服务只保留一个签到入口；同一服务的多个账号在该入口的同一条环境变量中配置。请按需启用，避免同一账号重复执行。部分扩展任务会投币、修改资料、产生互动或消耗额度，运行前请核对脚本选项。
+> WorkBuddy 综合任务与分站脚本可能重叠，什么值得买组合任务包含三个单项。请按需启用，避免同一账号重复执行。部分扩展任务会投币、修改资料、产生互动或消耗额度，运行前请核对脚本选项。
 
 ## 使用和维护
 

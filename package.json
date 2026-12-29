@@ -1,0 +1,11 @@
+{
+  "name": "checkin-scripts",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "got": "11.8.6",
+    "crypto-js": "4.2.0",
+    "tough-cookie": "4.1.4",
+    "tunnel": "0.0.6"
+  }
+}

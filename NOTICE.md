@@ -10,3 +10,14 @@
 | QQ 音乐 | [ShuiLiZe/QingLong](https://github.com/ShuiLiZe/QingLong)，源码头部列有其他参考项目 | 本仓库已移除小程序 AppID 默认值。上游未查到明确的仓库许可，保留原作者权利 |
 
 本仓库整理了目录、环境变量、账号标识和说明。第三方代码保留原作者权利及原许可。来源或授权尚未确认的部分不纳入根目录 MIT 授权，复用前请向权利人确认。
+
+## 待核实来源
+
+以下文件来自导入的脚本合集，尚未确认原作者、上游版本与再分发许可，暂不纳入根目录 MIT 授权。
+
+- QinglongScripts/Bilibili.py
+- QinglongScripts/Tieba.py
+- QinglongScripts/EpicFreeGames.py
+- custom/modelscope_daily.py
+- custom/daily_summary.py
+- checkin/chatglm.py 的文件头提及 zhaofan128/auto-checkin 协议，具体代码来源待核实。

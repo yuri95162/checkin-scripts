@@ -220,6 +220,7 @@ class SmzdmCheckinBot extends SmzdmBot {
 }
 
 const SK_KEY = process.env.CHECKIN_SMZDM_SK_KEY;
+if (!SK_KEY?.trim()) throw new Error("请配置 CHECKIN_SMZDM_SK_KEY");
 const warned = new Set();
 
 function warnOnce(key, message) {
@@ -242,6 +243,7 @@ const DEVICE_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRS
 
 // 盐值一旦定下就不能改，改了等于所有账号换设备
 const DEVICE_SALT = process.env.CHECKIN_SMZDM_DEVICE_SALT;
+if (!DEVICE_SALT?.trim()) throw new Error("请配置 CHECKIN_SMZDM_DEVICE_SALT");
 
 // APP 的设备串是 62 字符集 32 位随机串，这里按账号确定性派生，保证跨运行固定不变
 function makeDeviceId(userId) {

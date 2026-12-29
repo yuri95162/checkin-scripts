@@ -20,11 +20,11 @@ REFRESH_URL = API_BASE + "/chatglm/user-api/user/refresh"
 TASK_CENTER_URL = API_BASE + "/chatglm/agent-api/task/center"
 TASK_CLICK_URL = API_BASE + "/chatglm/agent-api/task/click"
 TASK_COMPLETE_URL = API_BASE + "/chatglm/agent-api/task/complete"
-SIGN_SECRET = __import__("os").environ["CHECKIN_CHATGLM_SIGN_SECRET"]
+SIGN_SECRET = os.getenv("CHECKIN_CHATGLM_SIGN_SECRET", "").strip()
 MOBILE_UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
              "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
 APP_VERSION = "3.8.6"
-CACHE_FILE = Path(__file__).resolve().with_name(".chatglm_token.json")
+CACHE_FILE = Path(os.getenv("CHECKIN_STATE_DIR") or Path(__file__).resolve().parent) / ".chatglm_token.json"
 SESSION = requests.Session()
 
 
@@ -184,6 +184,9 @@ def current_points(token):
 
 
 def main():
+    if not SIGN_SECRET:
+        print("请配置 CHECKIN_CHATGLM_SIGN_SECRET", file=sys.stderr)
+        return 2
     token, refresh_token, env_hash = load_creds()
     if not token and not refresh_token:
         print(f"[{NAME}] 未配置 CHATGLM_TOKEN，跳过。请先配置 token/refresh_token。")

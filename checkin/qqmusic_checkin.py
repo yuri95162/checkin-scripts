@@ -3550,6 +3550,8 @@ def main(argv=None) -> int:
         for key in modules:
             modules[key] = key in wanted
 
+    if not MINA_APPID and modules.get("coin_sign"):
+        log("配置", "金币中心签到需要 QQMUSIC_MINA_APPID，其他模块继续执行")
     enabled = [MODULE_LABELS[k] for k, v in modules.items() if v]
     log("配置", "启用模块 {} 个：{}".format(len(enabled), "、".join(enabled)))
 

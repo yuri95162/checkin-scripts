@@ -29,7 +29,7 @@ const API = 'https://api.trae.cn';
 const EXCHANGE_PATH = '/trae/api/v3/oauth/ExchangeToken';
 const CLIENT_ID = CRED.clientId;
 const APP_VERSION = CRED.appVersion || '3.4.45';
-const CACHE_FILE = path.join(__dirname, '.trae_token.json');
+const CACHE_FILE = path.join(process.env.CHECKIN_STATE_DIR || __dirname, '.trae_token.json');
 
 // ===== 极简 https 客户端（无第三方依赖） =====
 function req(method, url, headers, body) {

@@ -122,7 +122,14 @@ MAKEUP_TASK_FROM = "egg_checkin_makeup_task"
 MAX_MAKEUP_STEPS = 60
 
 # tasksave 的请求签名盐；百度改算法时本模块会整体失效，不影响签到主流程
-TASK_SIGN_SALT = (os.environ.get("BAIDU_TASK_SIGN_SALT") or os.environ.get("CHECKIN_BAIDUWANGPAN_1_TASK_SIGN_SALT") or os.environ.get("CHECKIN_BAIDUWANGPAN_2_TASK_SIGN_SALT") or "").strip()
+def task_salt(cookie):
+    shared = os.getenv("BAIDU_TASK_SIGN_SALT", "").strip()
+    if shared or os.getenv("BAIDU_COOKIE", "").strip():
+        return shared
+    for n in (1, 2):
+        if cookie in split_cookies(os.getenv(f"BAIDU_COOKIE_{n}")):
+            return os.getenv(f"CHECKIN_BAIDUWANGPAN_{n}_TASK_SIGN_SALT", "").strip()
+    return ""
 
 TASK_TYPE_DAILY_QUESTION = 169
 TASK_TYPE_AD = 70
@@ -352,7 +359,7 @@ def device_params(cuid):
     }
 
 
-def task_sign_params(task, uk):
+def task_sign_params(client, task, uk):
     """tasksave 的签名参数，token 与网页端 taskSystem 算法一致。"""
     task_id = task_id_of(task)
     task_from = str(task.get("task_from") or "")
@@ -361,7 +368,7 @@ def task_sign_params(task, uk):
     rand = str(random.randint(10 ** 9, 10 ** 10 - 1))
     stamp = str(int(time.time() * 1000))
     token = hashlib.md5(
-        ("%s_%s_%s_%s_%s" % (task_id, uk, rand, stamp, TASK_SIGN_SALT)).encode("utf-8")
+        ("%s_%s_%s_%s_%s" % (task_id, uk, rand, stamp, client.require_task_salt())).encode("utf-8")
     ).hexdigest()
     return {
         "app_id": "250528",
@@ -444,8 +451,14 @@ def _body_hint(response):
 
 
 class BaiduClient(object):
+    def require_task_salt(self):
+        if not self.task_salt:
+            raise BaiduError("该任务需要 BAIDU_TASK_SIGN_SALT")
+        return self.task_salt
+
     def __init__(self, cookie, cuid, timeout=15, ua=None):
         self.cuid = cuid
+        self.task_salt = task_salt(cookie)
         self.timeout = timeout
         self.session = requests.Session()
         self.session.headers.update({
@@ -868,7 +881,7 @@ def claim_awards(client, report):
 # ============================================================ 任务完成
 
 def complete_task(client, uk, task, action=""):
-    params = task_sign_params(task, uk)
+    params = task_sign_params(client, task, uk)
     if action:
         params["action"] = action
     return client.call(API_TASK_SAVE, params)
@@ -1141,7 +1154,7 @@ def app_task_params(client, uk, task, config, action=""):
     rand = str(random.randint(10 ** 9, 10 ** 10 - 1))
     stamp = str(int(time.time() * 1000))
     token = hashlib.md5(
-        ("%s_%s_%s_%s_%s" % (task_id, uk, rand, stamp, TASK_SIGN_SALT)).encode("utf-8")
+        ("%s_%s_%s_%s_%s" % (task_id, uk, rand, stamp, client.require_task_salt())).encode("utf-8")
     ).hexdigest()
     params = {
         "uk": uk,
@@ -1355,7 +1368,7 @@ def try_task_type(cookie, index, config, task_type, source):
     def sign(target):
         if is_app_source:
             return app_task_params(client, uk, target, config)
-        return task_sign_params(target, uk)
+        return task_sign_params(client, target, uk)
 
     same_type = [item for item in tasks if type_of(item) == task_type]
     candidates = [

@@ -25,7 +25,7 @@ const CRED = (() => {
   return config;
 })();
 
-const CACHE_FILE = path.join(__dirname, '.minimax_token.json');
+const CACHE_FILE = path.join(process.env.CHECKIN_STATE_DIR || __dirname, '.minimax_token.json');
 const TOKEN_URL = 'https://account.minimax.cn/oauth2/token';
 
 // ===== 极简 https 客户端（无第三方依赖） =====

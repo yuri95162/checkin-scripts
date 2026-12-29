@@ -10,6 +10,7 @@ const DEFAULT_USER_AGENT_APP = `smzdm_android_V${APP_VERSION} rv:${APP_VERSION_R
 const DEFAULT_USER_AGENT_WEB = `Mozilla/5.0 (Linux; Android 10.0; Redmi Build/Redmi Note 3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/95.0.4638.74 Mobile Safari/537.36 smzdm_android_V${APP_VERSION} rv:${APP_VERSION_REV} (Redmi;Android10.0;zh) jsbv_1.0.0 webv_2.0 smzdmapp`;
 
 const SIGN_KEY = process.env.CHECKIN_SMZDM_SIGN_KEY;
+if (!SIGN_KEY?.trim()) throw new Error("请配置 CHECKIN_SMZDM_SIGN_KEY");
 
 const ZHUANZAI_AB = '';
 

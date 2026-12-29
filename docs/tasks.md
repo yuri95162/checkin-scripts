@@ -1,6 +1,6 @@
 # 任务与配置速查
 
-路径相对于仓库根目录。表中列出主要变量，完整字段见 [配置模板](../.env.example) 和对应脚本。每个服务只添加一个任务；同一服务的多个账号在该任务对应的一个环境变量里配置。JSON 变量请将整个对象或数组作为单个值粘贴到面板，去掉外层单引号，保留内部双引号。空值仅用于示意，请勿把整份模板作为全局配置导入。
+路径相对于仓库根目录。表中列出主要变量，完整字段见 [配置模板](../.env.example) 和对应脚本。支持多账号的任务只需配置一次。JSON 变量请将整个对象或数组作为单个值粘贴到面板，去掉外层单引号，保留内部双引号。空值仅用于示意，请勿把整份模板作为全局配置导入。
 
 ## 社区与网盘
 
@@ -29,7 +29,7 @@
 
 | 入口 | 主要变量 | 说明 |
 | --- | --- | --- |
-| [QQ 音乐](../checkin/qqmusic_checkin.py) | `QQMUSIC_CK` | 小程序任务另填 `QQMUSIC_MINA_APPID`，多账号换行，模块由 `QQMUSIC_MODULES` 控制 |
+| [QQ 音乐](../checkin/qqmusic_checkin.py) | `QQMUSIC_CK` | 默认启用的金币签到等小程序任务必须填 `QQMUSIC_MINA_APPID`，多账号换行，模块由 `QQMUSIC_MODULES` 控制 |
 | [哔哩哔哩](../QinglongScripts/Bilibili.py) | `BILIBILI_COOKIE` | `BILIBILI_COIN_NUM=0` 关闭投币 |
 | [Epic 限免信息](../QinglongScripts/EpicFreeGames.py) | `EPIC_LOCALE`、`EPIC_COUNTRY` 可选 | 图片处理依赖 Pillow |
 | [什么值得买组合任务](../checkin/smzdm/smzdm_all.js) | `SMZDM_COOKIE`、`SMZDM_SK` 及模板中对应的签名参数 | 顺序执行[签到](../checkin/smzdm/smzdm_checkin.js)、[抽奖](../checkin/smzdm/smzdm_lottery.js)、[每日任务](../checkin/smzdm/smzdm_task.js)，也可以只选单项 |
@@ -37,7 +37,7 @@
 什么值得买使用 CommonJS。保留整个目录，在仓库根目录按需执行以下命令。
 
 ```sh
-npm install --no-save --package-lock=false got@11 tough-cookie crypto-js tunnel
+npm ci --ignore-scripts
 ```
 
 ## 辅助文件与汇总
@@ -71,3 +71,21 @@ npm install --no-save --package-lock=false got@11 tough-cookie crypto-js tunnel
 ```
 
 从旧版升级时，DuMate 仍会读取 `CHECKIN_DUMATE_2` / `_3`，Qoder 仍会读取 `CHECKIN_QODER_2` / `_3`；后续可把这些账号迁移到新的数组变量。
+
+## 配置与迁移
+
+| 原有配置 | 现在的用法 |
+| --- | --- |
+| BAIDU_COOKIE_1、BAIDU_COOKIE_2 | 改用 BAIDU_COOKIE，每行一个账号。新变量优先。 |
+| CHECKIN_BAIDUWANGPAN_1_TASK_SIGN_SALT、CHECKIN_BAIDUWANGPAN_2_TASK_SIGN_SALT | 共用时填 BAIDU_TASK_SIGN_SALT。各账号参数不同时保留成对的旧变量，新 Cookie 和共享盐均留空。 |
+| TIEBA_COOKIE_1 | 合并到 TIEBA_COOKIE，每行一个账号，清除旧变量。 |
+| CHECKIN_DUMATE、CHECKIN_QODER 的编号变量 | 把全部账号写成数组，数组优先于编号变量。停用旧任务。 |
+| MODELSCOPE_CN_TOKEN、MODELSCOPE_INTL_TOKEN | 单账号仍支持。多账号用对应的 TOKENS 变量，每行一条。 |
+
+签名参数请从自己的原部署配置迁移，模板留空。ChatGLM 需要 CHECKIN_CHATGLM_SIGN_SECRET。什么值得买需要 CHECKIN_SMZDM_SIGN_KEY，签到还需要 CHECKIN_SMZDM_SK_KEY 和 CHECKIN_SMZDM_DEVICE_SALT。
+
+## 缓存和通知
+
+ChatGLM、MiniMax、Trae 用 CHECKIN_STATE_DIR，WorkBuddy 综合任务用 WORKBUDDY_STATE_DIR。默认在脚本目录。订阅更新前先暂停任务，在订阅目录外创建仅运行用户可读写的持久目录，迁移最新令牌缓存及状态文件，再填写容器内绝对路径。不同账号的缓存目录请分开。
+
+WORKBUDDY_NOTIFY 默认 always。仅异常推送用 fail，只保留面板汇总用 0。

@@ -37,3 +37,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+!/package.json
+!/package-lock.json
