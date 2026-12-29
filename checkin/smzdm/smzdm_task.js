@@ -84,7 +84,8 @@ class SmzdmNormalTaskBot extends SmzdmTaskBot {
         };
       }
       else {
-        $.log(`任务列表获取失败！${response}`);
+        process.exitCode = 1;
+        $.log(`任务列表获取失败`);
 
         return {
           tasks: [],
@@ -93,7 +94,8 @@ class SmzdmNormalTaskBot extends SmzdmTaskBot {
       }
     }
     else {
-      $.log(`任务列表获取失败！${response}`);
+      process.exitCode = 1;
+      $.log(`任务列表获取失败`);
 
       return {
         tasks: [],
@@ -122,7 +124,8 @@ class SmzdmNormalTaskBot extends SmzdmTaskBot {
       };
     }
     else {
-      $.log(`领取奖励失败！${response}`);
+      process.exitCode = 1;
+      $.log(`领取奖励失败`);
 
       return {
         isSuccess
@@ -180,7 +183,8 @@ class SmzdmNormalTaskBot extends SmzdmTaskBot {
       };
     }
 
-    $.log(`领取任务奖励失败！${response}`);
+    process.exitCode = 1;
+    $.log(`领取任务奖励失败`);
 
     return {
       isSuccess,
@@ -203,7 +207,8 @@ class SmzdmNormalTaskBot extends SmzdmTaskBot {
       return data.data.type || '';
     }
 
-    $.log(`获取验证码配置失败！${response}`);
+    process.exitCode = 1;
+    $.log(`获取验证码配置失败`);
 
     return '';
   }
@@ -212,7 +217,8 @@ class SmzdmNormalTaskBot extends SmzdmTaskBot {
 !(async () => {
   const cookies = getEnvCookies();
 
-  if (cookies === false) {
+  if (!cookies || !cookies.some(c => c.trim())) {
+    process.exitCode = 1;
     $.log('\n请先设置 SMZDM_COOKIE 环境变量');
 
     return;
@@ -245,9 +251,11 @@ class SmzdmNormalTaskBot extends SmzdmTaskBot {
 
   $.log();
 
+  if (!notifyContent.trim() || notifyContent.includes("❌")) process.exitCode = 1;
   await notify.sendNotify($.name, notifyContent);
 })().catch((e) => {
-  $.log('', `❌ ${$.name}, 失败! 原因: ${e}!`, '')
+  process.exitCode = 1;
+  $.log('', `❌ ${$.name}, 失败! 请检查配置与网络`, '')
 }).finally(() => {
   $.done();
 });

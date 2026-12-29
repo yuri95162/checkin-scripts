@@ -91,19 +91,22 @@ class SmzdmLotteryBot extends SmzdmBot {
           return result.error_msg;
         }
         else {
-          $.log(`转盘抽奖失败，接口响应异常：${response}`);
+          process.exitCode = 1;
+          $.log(`转盘抽奖失败`);
 
           return '转盘抽奖失败，接口响应异常';
         }
       }
       else {
-        $.log(`转盘抽奖失败，接口响应异常: ${response}`);
+        process.exitCode = 1;
+        $.log(`转盘抽奖失败`);
 
         return '转盘抽奖失败，接口响应异常';
       }
     }
     else {
-      $.log(`转盘抽奖失败，接口响应异常: ${response}`);
+      process.exitCode = 1;
+      $.log(`转盘抽奖失败`);
 
       return '转盘抽奖失败，接口响应异常';
     }
@@ -135,7 +138,8 @@ class SmzdmLotteryBot extends SmzdmBot {
       }
     }
     else {
-      $.log(`获取转盘抽奖失败: ${response}`);
+      process.exitCode = 1;
+      $.log(`获取转盘抽奖失败`);
 
       return false;
     }
@@ -167,7 +171,8 @@ class SmzdmLotteryBot extends SmzdmBot {
       }
     }
     else {
-      $.log(`获取转盘抽奖失败: ${response}`);
+      process.exitCode = 1;
+      $.log(`获取转盘抽奖失败`);
 
       return false;
     }
@@ -177,7 +182,8 @@ class SmzdmLotteryBot extends SmzdmBot {
 !(async () => {
   const cookies = getEnvCookies();
 
-  if (cookies === false) {
+  if (!cookies || !cookies.some(c => c.trim())) {
+    process.exitCode = 1;
     $.log('\n请先设置 SMZDM_COOKIE 环境变量');
 
     return;
@@ -210,9 +216,11 @@ class SmzdmLotteryBot extends SmzdmBot {
 
   $.log();
 
+  if (!notifyContent.trim() || notifyContent.includes("❌")) process.exitCode = 1;
   await notify.sendNotify($.name, notifyContent);
 })().catch((e) => {
-  $.log('', `❌ ${$.name}, 失败! 原因: ${e}!`, '')
+  process.exitCode = 1;
+  $.log('', `❌ ${$.name}, 失败! 请检查配置与网络`, '')
 }).finally(() => {
   $.done();
 });

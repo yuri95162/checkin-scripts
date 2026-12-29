@@ -63,8 +63,8 @@ def create_session(
         session.headers.update(extra_headers)
     if cookie:
         cookie_dict = {
-            item.split("=")[0]: item.split("=")[1]
-            for item in cookie.split("; ") if "=" in item
+            item.split("=", 1)[0].strip(): item.split("=", 1)[1]
+            for item in cookie.split(";") if "=" in item
         }
         requests.utils.add_dict_to_cookiejar(session.cookies, cookie_dict)
     return session

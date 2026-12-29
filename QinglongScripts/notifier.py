@@ -290,7 +290,7 @@ def _send_pushplus(title: str, content: str) -> bool:
     pushplus_token = os.environ.get("PUSH_PLUS_TOKEN", "").strip()
     if not pushplus_token:
         return False
-    url = "http://www.pushplus.plus/send"
+    url = "https://www.pushplus.plus/send"
     data = {
         "token": pushplus_token,
         "title": title,
@@ -320,9 +320,9 @@ def _send_weplusbot(title: str, content: str) -> bool:
     version = os.environ.get("WE_PLUS_BOT_VERSION", "pro").strip()
     receiver = os.environ.get("WE_PLUS_BOT_RECEIVER", "").strip()
     if version == "pro":
-        url = f"http://www.botweixin.cn/api/bot_client/send_message?token={token}"
+        url = f"https://www.botweixin.cn/api/bot_client/send_message?token={token}"
     else:
-        url = f"http://www.botweixin.cn/api/bot_client/send_message_lite?token={token}"
+        url = f"https://www.botweixin.cn/api/bot_client/send_message_lite?token={token}"
     data = {"content": f"{title}\n\n{content}"}
     if receiver:
         data["receiver"] = receiver

@@ -24,35 +24,37 @@
 
 ### Python 任务入口
 
-| 脚本 | 用途 |
-| --- | --- |
-| [checkin/ugnas_checkin.py](checkin/ugnas_checkin.py) | 绿联云社区签到，支持多账号。 |
-| [checkin/baiduwangpan.py](checkin/baiduwangpan.py) | 百度网盘签到、成长值与可自动完成的日常任务，支持多账号。 |
-| [checkin/chatglm.py](checkin/chatglm.py) | ChatGLM 每日签到与令牌刷新。 |
-| [checkin/ima.py](checkin/ima.py) | ima 每日签到。 |
-| [checkin/qqmusic_checkin.py](checkin/qqmusic_checkin.py) | QQ 音乐签到及可选日常任务，支持多账号。 |
-| [checkin/workbuddy_daily.py](checkin/workbuddy_daily.py) | WorkBuddy 综合签到任务，支持多账号。 |
-| [QinglongScripts/Tieba.py](QinglongScripts/Tieba.py) | 百度贴吧关注贴吧签到，支持多账号。 |
-| [QinglongScripts/Bilibili.py](QinglongScripts/Bilibili.py) | 哔哩哔哩签到与可选投币。 |
-| [QinglongScripts/EpicFreeGames.py](QinglongScripts/EpicFreeGames.py) | 查询并推送 Epic 免费游戏信息。 |
-| [custom/modelscope_daily.py](custom/modelscope_daily.py) | 魔搭社区每日任务，支持国内站和国际站账号。 |
-| [custom/daily_summary.py](custom/daily_summary.py) | 汇总呆呆面板当天启用任务的运行状态并推送通知。 |
+| 脚本 | 用途 | 主要变量 |
+| --- | --- | --- |
+| [checkin/ugnas_checkin.py](checkin/ugnas_checkin.py) | 绿联云社区签到，支持多账号。 | `UGNAS_COOKIE` |
+| [checkin/baiduwangpan.py](checkin/baiduwangpan.py) | 百度网盘签到、成长值与可自动完成的日常任务，支持多账号。 | `BAIDU_COOKIE`<br>`BAIDU_TASK_SIGN_SALT` |
+| [checkin/chatglm.py](checkin/chatglm.py) | ChatGLM 每日签到与令牌刷新。 | `CHATGLM_TOKEN`<br>`CHATGLM_REFRESH_TOKEN`<br>`CHECKIN_CHATGLM_SIGN_SECRET` |
+| [checkin/ima.py](checkin/ima.py) | ima 每日签到。 | `IMA_UID`<br>`IMA_GUID`<br>`IMA_REFRESH_TOKEN` |
+| [checkin/qqmusic_checkin.py](checkin/qqmusic_checkin.py) | QQ 音乐签到及可选日常任务，支持多账号。 | `QQMUSIC_CK`<br>`QQMUSIC_MINA_APPID` |
+| [checkin/workbuddy_daily.py](checkin/workbuddy_daily.py) | WorkBuddy 综合签到任务，支持多账号。 | `WORKBUDDY_REFRESH_TOKEN` |
+| [QinglongScripts/Tieba.py](QinglongScripts/Tieba.py) | 百度贴吧关注贴吧签到，支持多账号。 | `TIEBA_COOKIE`<br>`CHECKIN_TIEBA_SIGN_KEY` |
+| [QinglongScripts/Bilibili.py](QinglongScripts/Bilibili.py) | 哔哩哔哩签到与可选投币。 | `BILIBILI_COOKIE` |
+| [QinglongScripts/EpicFreeGames.py](QinglongScripts/EpicFreeGames.py) | 查询并推送 Epic 免费游戏信息。 | `EPIC_LOCALE`<br>`EPIC_COUNTRY` |
+| [custom/modelscope_daily.py](custom/modelscope_daily.py) | 魔搭社区每日任务，支持国内站和国际站账号。 | `MODELSCOPE_CN_TOKENS`<br>`MODELSCOPE_INTL_TOKENS` |
+| [custom/daily_summary.py](custom/daily_summary.py) | 汇总呆呆面板当天启用任务的运行状态并推送通知。 | `DAIDAI_API_BASE`<br>`DAIDAI_TOKEN` |
 
 ### JavaScript 任务入口
 
-| 脚本 | 用途 |
-| --- | --- |
-| [checkin/dumate.js](checkin/dumate.js) | 百度搭子 DuMate 签到，支持多个账号。 |
-| [checkin/minimax_cn.js](checkin/minimax_cn.js) | MiniMax 国内站每日签到。 |
-| [checkin/qoder.js](checkin/qoder.js) | Qoder 每日积分领取，支持多个账号。 |
-| [checkin/teleagent_cn.js](checkin/teleagent_cn.js) | TeleAgent 国内站签到。 |
-| [checkin/trae_cn.js](checkin/trae_cn.js) | Trae 国内站签到。 |
-| [checkin/workbuddy_ai.js](checkin/workbuddy_ai.js) | WorkBuddy 国际站签到。 |
-| [checkin/workbuddy_cn.js](checkin/workbuddy_cn.js) | WorkBuddy 国内站签到。 |
-| [checkin/smzdm/smzdm_all.js](checkin/smzdm/smzdm_all.js) | 什么值得买组合任务：依次执行签到、抽奖和每日任务。 |
-| [checkin/smzdm/smzdm_checkin.js](checkin/smzdm/smzdm_checkin.js) | 什么值得买签到单项任务。 |
-| [checkin/smzdm/smzdm_lottery.js](checkin/smzdm/smzdm_lottery.js) | 什么值得买抽奖单项任务。 |
-| [checkin/smzdm/smzdm_task.js](checkin/smzdm/smzdm_task.js) | 什么值得买每日任务单项入口。 |
+| 脚本 | 用途 | 主要变量 |
+| --- | --- | --- |
+| [checkin/dumate.js](checkin/dumate.js) | 百度搭子 DuMate 签到，支持多个账号。 | `CHECKIN_DUMATE` |
+| [checkin/minimax_cn.js](checkin/minimax_cn.js) | MiniMax 国内站每日签到。 | `CHECKIN_MINIMAX_CN` |
+| [checkin/qoder.js](checkin/qoder.js) | Qoder 每日积分领取，支持多个账号。 | `CHECKIN_QODER` |
+| [checkin/teleagent_cn.js](checkin/teleagent_cn.js) | TeleAgent 国内站签到。 | `CHECKIN_TELEAGENT_CN` |
+| [checkin/trae_cn.js](checkin/trae_cn.js) | Trae 国内站签到。 | `CHECKIN_TRAE_CN` |
+| [checkin/workbuddy_ai.js](checkin/workbuddy_ai.js) | WorkBuddy 国际站签到。 | `CHECKIN_WORKBUDDY_AI` |
+| [checkin/workbuddy_cn.js](checkin/workbuddy_cn.js) | WorkBuddy 国内站签到。 | `CHECKIN_WORKBUDDY_CN` |
+| [checkin/smzdm/smzdm_all.js](checkin/smzdm/smzdm_all.js) | 什么值得买组合任务：依次执行签到、抽奖和每日任务。 | `SMZDM_COOKIE`<br>`CHECKIN_SMZDM_SIGN_KEY` |
+| [checkin/smzdm/smzdm_checkin.js](checkin/smzdm/smzdm_checkin.js) | 什么值得买签到单项任务。 | `SMZDM_COOKIE`<br>`CHECKIN_SMZDM_SIGN_KEY` |
+| [checkin/smzdm/smzdm_lottery.js](checkin/smzdm/smzdm_lottery.js) | 什么值得买抽奖单项任务。 | `SMZDM_COOKIE`<br>`CHECKIN_SMZDM_SIGN_KEY` |
+| [checkin/smzdm/smzdm_task.js](checkin/smzdm/smzdm_task.js) | 什么值得买每日任务单项入口。 | `SMZDM_COOKIE`<br>`CHECKIN_SMZDM_SIGN_KEY` |
+
+完整参数见[任务表](docs/tasks.md)。什么值得买签到及组合任务还需 `CHECKIN_SMZDM_SK_KEY` 和 `CHECKIN_SMZDM_DEVICE_SALT`。
 
 ### 辅助脚本与模块
 
@@ -60,6 +62,7 @@
 | --- | --- |
 | [QinglongScripts/notifier.py](QinglongScripts/notifier.py) | 青龙任务通知模块，由同目录任务调用。 |
 | [QinglongScripts/utils.py](QinglongScripts/utils.py) | 青龙任务通用工具，由同目录任务调用。 |
+| [checkin/private-cache.cjs](checkin/private-cache.cjs) | MiniMax、Trae 写入令牌缓存时使用，需保留同目录文件。 |
 | [custom/notifier.py](custom/notifier.py) | 自定义任务通知模块。 |
 | [custom/utils.py](custom/utils.py) | 自定义任务通用工具。 |
 | [checkin/smzdm/bot.js](checkin/smzdm/bot.js) | 什么值得买任务的内部接口模块。 |
@@ -90,3 +93,11 @@ python checkin/ugnas_checkin.py
 脚本不会统一自动加载 `.env`。只在面板或本地环境配置个人凭据，提交问题时请删除敏感信息。各平台接口可能变动，静态检查通过不代表在线签到成功。
 
 原创部分采用 [MIT](LICENSE) 许可。第三方组件和来源待核实的文件详见[授权范围](NOTICE.md)。
+
+## 验证和升级
+
+保留完整仓库目录。custom 下两个兼容模块依赖 QinglongScripts。订阅更新后在仓库根目录重新安装 Python 和 npm 依赖。运行 `python -m unittest discover -s tests` 和 `node --test tests/cache.test.cjs` 进行离线检查。
+
+[Python 离线测试](tests/test_offline.py) 和 [Node.js 离线测试](tests/cache.test.cjs) 无需添加面板任务。
+
+使用自建证书时，将 REQUESTS_CA_BUNDLE 指向受信任的 CA 文件。缓存目录仅授权运行账号访问，Windows 上需设置目录 ACL。已有缓存请同步收紧权限。

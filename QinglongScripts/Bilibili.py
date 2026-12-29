@@ -29,7 +29,7 @@ report_data = {}
 def get_nav(session):
     """获取用户导航信息"""
     url = "https://api.bilibili.com/x/web-interface/nav"
-    ret = session.get(url=url).json()
+    ret = session.get(timeout=20, url=url).json()
     data = ret.get("data", {})
     return data.get("uname"), data.get("mid"), data.get("isLogin"), data.get("money"), data.get("vipType"), data.get("level_info", {}).get("current_exp")
 
@@ -39,7 +39,7 @@ def get_today_exp(session):
     url = "https://api.bilibili.com/x/member/web/exp/log?jsonp=jsonp"
     today = beijing_time_str("%Y-%m-%d")
     try:
-        data_list = session.get(url=url).json().get("data", {}).get("list", [])
+        data_list = session.get(timeout=20, url=url).json().get("data", {}).get("list", [])
         return list(filter(lambda x: x["time"].split()[0] == today, data_list))
     except Exception:
         return []
@@ -49,7 +49,7 @@ def manga_sign(session, platform="android"):
     """漫画签到"""
     try:
         url = "https://manga.bilibili.com/twirp/activity.v1.Activity/ClockIn"
-        ret = session.post(url=url, data={"platform": platform}).json()
+        ret = session.post(timeout=20, url=url, data={"platform": platform}).json()
         if ret["code"] == 0:
             return "✅ 签到成功"
         elif ret.get("msg") == "clockin clockin is duplicate":
@@ -66,26 +66,26 @@ def manga_sign(session, platform="android"):
 
 def report_task(session, bili_jct, aid, cid, progres=300):
     """上报视频观看进度"""
-    url = "http://api.bilibili.com/x/v2/history/report"
-    return session.post(url=url, data={"aid": aid, "cid": cid, "progres": progres, "csrf": bili_jct}).json()
+    url = "https://api.bilibili.com/x/v2/history/report"
+    return session.post(timeout=20, url=url, data={"aid": aid, "cid": cid, "progres": progres, "csrf": bili_jct}).json()
 
 
 def share_task(session, bili_jct, aid):
     """分享视频"""
     url = "https://api.bilibili.com/x/web-interface/share/add"
-    return session.post(url=url, data={"aid": aid, "csrf": bili_jct}).json()
+    return session.post(timeout=20, url=url, data={"aid": aid, "csrf": bili_jct}).json()
 
 
 def get_followings(session, uid, pn=1, ps=50, order="desc", order_type="attention"):
     """获取关注的 up 主列表"""
     params = {"vmid": uid, "pn": pn, "ps": ps, "order": order, "order_type": order_type}
-    return session.get(url="https://api.bilibili.com/x/relation/followings", params=params).json()
+    return session.get(timeout=20, url="https://api.bilibili.com/x/relation/followings", params=params).json()
 
 
 def space_arc_search(session, uid, pn=1, ps=30, tid=0, order="pubdate", keyword=""):
     """获取指定 up 主的视频投稿"""
     params = {"mid": uid, "pn": pn, "Ps": ps, "tid": tid, "order": order, "keyword": keyword}
-    ret = session.get(url="https://api.bilibili.com/x/space/arc/search", params=params).json()
+    ret = session.get(timeout=20, url="https://api.bilibili.com/x/space/arc/search", params=params).json()
     data = ret.get("data")
     if not isinstance(data, dict):
         return [], 0
@@ -100,12 +100,12 @@ def space_arc_search(session, uid, pn=1, ps=30, tid=0, order="pubdate", keyword=
 def coin_add(session, bili_jct, aid, num=1, select_like=1):
     """给视频投币"""
     url = "https://api.bilibili.com/x/web-interface/coin/add"
-    return session.post(url=url, data={"aid": aid, "multiply": num, "select_like": select_like, "cross_domain": "true", "csrf": bili_jct}).json()
+    return session.post(timeout=20, url=url, data={"aid": aid, "multiply": num, "select_like": select_like, "cross_domain": "true", "csrf": bili_jct}).json()
 
 
 def live_status(session):
     """获取直播瓜子状态"""
-    ret = session.get(url="https://api.live.bilibili.com/pay/v1/Exchange/getStatus").json()
+    ret = session.get(timeout=20, url="https://api.live.bilibili.com/pay/v1/Exchange/getStatus").json()
     data = ret.get("data", {})
     return {"coin": data.get("coin", 0), "gold": data.get("gold", 0), "silver": data.get("silver", 0)}
 
@@ -115,7 +115,7 @@ def get_region(session, rid=1, num=6):
     # 主 API：热门视频
     url = f"https://api.bilibili.com/x/web-interface/popular?pn=1&ps={num}"
     try:
-        ret = session.get(url=url).json()
+        ret = session.get(timeout=20, url=url).json()
         data = ret.get("data")
         if isinstance(data, dict):
             video_list = data.get("list", [])
@@ -130,7 +130,7 @@ def get_region(session, rid=1, num=6):
 
     # 备选 API：排行榜
     try:
-        ret = session.get(
+        ret = session.get(timeout=20,
             url="https://api.bilibili.com/x/web-interface/ranking/v2",
             params={"rid": rid, "type": "all"}
         ).json()
@@ -153,16 +153,18 @@ def get_region(session, rid=1, num=6):
 def silver2coin(session, bili_jct):
     """银瓜子兑换硬币"""
     url = "https://api.live.bilibili.com/xlive/revenue/v1/wallet/silver2coin"
-    return session.post(url=url, data={"csrf": bili_jct}).json()
+    return session.post(timeout=20, url=url, data={"csrf": bili_jct}).json()
 
 
 def main():
     global report_data
     report_data = {}
 
-    bilibili_cookie = {item.split("=")[0]: item.split("=")[1] for item in BILIBILI_COOKIE.split("; ")}
+    bilibili_cookie = {item.split("=", 1)[0].strip(): item.split("=", 1)[1] for item in BILIBILI_COOKIE.split(";") if "=" in item}
     bili_jct = bilibili_cookie.get("bili_jct")
 
+    if not bili_jct or not bilibili_cookie.get("SESSDATA"):
+        raise SystemExit("请检查 BILIBILI_COOKIE 中的 bili_jct 和 SESSDATA")
     session = requests.session()
     requests.utils.add_dict_to_cookiejar(session.cookies, bilibili_cookie)
     session.headers.update({
@@ -175,7 +177,7 @@ def main():
     uname, uid, is_login, coin, vip_type, current_exp = get_nav(session=session)
     if not is_login:
         log_error("登录失败，请检查 cookie")
-        return "登录失败，请检查 cookie"
+        raise SystemExit(1)
 
     log_success(f"登录成功，用户名: {uname}，UID: {uid}，当前硬币: {coin}")
     report_data["账号"] = uname
@@ -228,6 +230,7 @@ def main():
                 log_warning(f"投币《{one.get('title')}》失败: {ret.get('message')}，继续下一个")
                 continue
             else:
+                report_data["投币异常"] = "❌"
                 log_error(f"投币《{one.get('title')}》失败: {ret.get('message')}，跳过投币")
                 break
             if need_coin_num <= 0:
@@ -324,3 +327,5 @@ if __name__ == "__main__":
     if report and isinstance(report, dict):
         tg_text = build_report(report)
         notify_send("🎯 Bilibili 每日任务报告", tg_text)
+        raise SystemExit(int(any("❌" in str(v) for v in report.values())))
+    raise SystemExit(1)

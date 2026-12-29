@@ -1,4 +1,7 @@
-requests>=2.31,<3
-Pillow>=10
-websocket-client>=1.6,<2
-urllib3>=1.26,<3
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+pillow==13.0.0
+requests==2.34.2
+urllib3==2.8.1
+websocket-client==1.9.2

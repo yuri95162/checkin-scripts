@@ -5,6 +5,7 @@
 | 涉及文件 | 来源 | 许可说明 |
 | --- | --- | --- |
 | 什么值得买系列 | [hex-ci/smzdm_script](https://github.com/hex-ci/smzdm_script) | [MIT](LICENSES/smzdm.txt)，独立来源的组件另计 |
+| custom/modelscope_daily.py | [L0NE-6/ModelScope-Daily](https://github.com/L0NE-6/ModelScope-Daily)，源码高度匹配，导入版本未知 | [MIT](LICENSES/modelscope.txt) |
 | WorkBuddy 综合任务 | [L0NE-6/WorkBuddy-Daily](https://github.com/L0NE-6/WorkBuddy-Daily) | [MIT](LICENSES/workbuddy.txt) |
 | 什么值得买通知组件 | [lxk0301](https://gitee.com/lxk0301) 原作者，后由 [whyour/qinglong](https://github.com/whyour/qinglong) | [Apache-2.0](LICENSES/qinglong.txt) |
 | QQ 音乐 | [ShuiLiZe/QingLong](https://github.com/ShuiLiZe/QingLong)，源码头部列有其他参考项目 | 本仓库已移除小程序 AppID 默认值。上游未查到明确的仓库许可，保留原作者权利 |
@@ -18,6 +19,5 @@
 - QinglongScripts/Bilibili.py
 - QinglongScripts/Tieba.py
 - QinglongScripts/EpicFreeGames.py
-- custom/modelscope_daily.py
 - custom/daily_summary.py
 - checkin/chatglm.py 的文件头提及 zhaofan128/auto-checkin 协议，具体代码来源待核实。

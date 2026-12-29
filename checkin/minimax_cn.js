@@ -25,6 +25,7 @@ const CRED = (() => {
   return config;
 })();
 
+const writeCache = require('./private-cache.cjs');
 const CACHE_FILE = path.join(process.env.CHECKIN_STATE_DIR || __dirname, '.minimax_token.json');
 const TOKEN_URL = 'https://account.minimax.cn/oauth2/token';
 
@@ -68,7 +69,7 @@ function loadState() {
 }
 
 function saveState(st) {
-  try { fs.writeFileSync(CACHE_FILE, JSON.stringify(st), 'utf8'); }
+  try { writeCache(CACHE_FILE, JSON.stringify(st)); }
   catch (e) { console.warn('[' + NAME + '] ⚠️ 写入令牌缓存失败: ' + e.message); }
 }
 

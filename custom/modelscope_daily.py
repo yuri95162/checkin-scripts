@@ -33,7 +33,7 @@ import time
 import requests
 import urllib3
 
-urllib3.disable_warnings()
+
 
 try:
     sys.stdout.reconfigure(errors="replace")
@@ -279,7 +279,7 @@ class ModelScopeClient:
         self.name = account["name"]
         self.token, self.csrf = parse_token_and_csrf(account["token"])
         self.session = requests.Session()
-        self.session.verify = False
+        self.session.verify = True
         proxy = os.getenv("MODELSCOPE_PROXY", "").strip()
         if proxy:
             self.session.proxies.update({"http": proxy, "https": proxy})
@@ -792,7 +792,7 @@ class ModelScopeClient:
 
 def post_json(url, payload):
     try:
-        response = requests.post(url, json=payload, timeout=15, verify=False)
+        response = requests.post(url, json=payload, timeout=15, verify=True)
         response.raise_for_status()
         return True
     except Exception as exc:

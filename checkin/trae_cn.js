@@ -29,6 +29,7 @@ const API = 'https://api.trae.cn';
 const EXCHANGE_PATH = '/trae/api/v3/oauth/ExchangeToken';
 const CLIENT_ID = CRED.clientId;
 const APP_VERSION = CRED.appVersion || '3.4.45';
+const writeCache = require('./private-cache.cjs');
 const CACHE_FILE = path.join(process.env.CHECKIN_STATE_DIR || __dirname, '.trae_token.json');
 
 // ===== 极简 https 客户端（无第三方依赖） =====
@@ -85,12 +86,12 @@ function loadState() {
 
 function saveState(st) {
   try {
-    fs.writeFileSync(CACHE_FILE, JSON.stringify({
+    writeCache(CACHE_FILE, JSON.stringify({
       token: st.token,
       refreshToken: st.refreshToken,
       expiresAtMs: st.expiresAtMs,
       refreshExpiresAtMs: st.refreshExpiresAtMs,
-    }), 'utf8');
+    }));
   } catch (e) { console.warn('[' + NAME + '] ⚠️ 写入令牌缓存失败: ' + e.message); }
 }
 

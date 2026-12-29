@@ -40,3 +40,6 @@ __pycache__/
 
 !/package.json
 !/package-lock.json
+!checkin/private-cache.cjs
+!tests/cache.test.cjs
+*.tmp

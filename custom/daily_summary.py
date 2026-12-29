@@ -45,10 +45,30 @@ def main():
     if not API_BASE or not TOKEN:
         print("请从呆呆面板运行，需要 DAIDAI_API_BASE 和 DAIDAI_TOKEN", file=sys.stderr)
         return 2
-    result = api("GET", "/tasks?page=1&page_size=200") or {}
-    tasks = result.get("data") if isinstance(result, dict) else result
-    if not isinstance(tasks, list):
-        tasks = []
+    tasks = []
+    seen = set()
+    page = 1
+    while True:
+        result = api("GET", f"/tasks?page={page}&page_size=200")
+        batch = result.get("data") if isinstance(result, dict) else result
+        if not isinstance(batch, list):
+            raise RuntimeError("任务列表格式异常")
+        if not batch:
+            if isinstance(result, dict) and int(result.get("total") or 0) > len(tasks):
+                raise RuntimeError("任务分页提前结束")
+            break
+        before = len(tasks)
+        for task in batch:
+            key = task.get("id") or json.dumps(task, sort_keys=True)
+            if key not in seen:
+                seen.add(key)
+                tasks.append(task)
+        if before == len(tasks):
+            raise RuntimeError("面板重复返回同一页，请检查分页支持")
+        total = result.get("total") if isinstance(result, dict) else None
+        if (total is not None and len(tasks) >= int(total)) or (total is None and len(batch) < 200):
+            break
+        page += 1
 
     now = datetime.datetime.now(TZ)
     today = now.date()

@@ -1,5 +1,6 @@
 {
   "name": "checkin-scripts",
+  "version": "1.0.0",
   "private": true,
   "type": "commonjs",
   "dependencies": {

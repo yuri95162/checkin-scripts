@@ -80,7 +80,8 @@ class SmzdmCheckinBot extends SmzdmBot {
       };
     }
     else {
-      $.log(`签到失败！${response}`);
+      process.exitCode = 1;
+      $.log(`签到失败`);
 
       return {
         isSuccess,
@@ -119,7 +120,8 @@ class SmzdmCheckinBot extends SmzdmBot {
     }
     else {
       if (data.error_code != '4') {
-        $.log(`查询奖励失败！${response}`);
+        process.exitCode = 1;
+        $.log(`查询奖励失败`);
       }
 
       return {
@@ -162,7 +164,8 @@ class SmzdmCheckinBot extends SmzdmBot {
       };
     }
     else {
-      $.log(`领取额外奖励失败！${response}`);
+      process.exitCode = 1;
+      $.log(`领取额外奖励失败`);
 
       return {
         isSuccess: false,
@@ -182,7 +185,8 @@ class SmzdmCheckinBot extends SmzdmBot {
       return data.data;
     }
 
-    $.log(`查询签到卡片失败！${response}`);
+    process.exitCode = 1;
+    $.log(`查询签到卡片失败`);
 
     return false;
   }
@@ -212,7 +216,8 @@ class SmzdmCheckinBot extends SmzdmBot {
       return data.data;
     }
     else {
-      $.log(`查询信息失败！${response}`);
+      process.exitCode = 1;
+      $.log(`查询信息失败`);
 
       return false;
     }
@@ -343,7 +348,8 @@ function alignDeviceCookie(cookie, deviceId) {
 !(async () => {
   const cookies = getEnvCookies();
 
-  if (cookies === false) {
+  if (!cookies || !cookies.some(c => c.trim())) {
+    process.exitCode = 1;
     $.log('\n请先设置 SMZDM_COOKIE 环境变量');
 
     return;
@@ -442,9 +448,11 @@ function alignDeviceCookie(cookie, deviceId) {
 
   $.log();
 
+  if (!notifyContent.trim() || notifyContent.includes("❌")) process.exitCode = 1;
   await notify.sendNotify($.name, notifyContent);
 })().catch((e) => {
-  $.log('', `❌ ${$.name}, 失败! 原因: ${e}!`, '')
+  process.exitCode = 1;
+  $.log('', `❌ ${$.name}, 失败! 请检查配置与网络`, '')
 }).finally(() => {
   $.done();
 });

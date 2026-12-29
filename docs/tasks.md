@@ -44,7 +44,7 @@ npm ci --ignore-scripts
 
 [每日汇总](../custom/daily_summary.py) 使用[呆呆面板](daidai.md)自动注入的 `DAIDAI_API_BASE` 和 `DAIDAI_TOKEN`。若设为 10:50，定时表达式为 `50 10 * * *`。
 
-以下文件由同目录脚本调用，无需添加定时任务。
+MiniMax 和 Trae 需要同目录的 private-cache.cjs。custom 的兼容入口依赖 QinglongScripts。以下文件由脚本调用，无需添加定时任务。
 
 - [青龙通知](../QinglongScripts/notifier.py) 与 [工具](../QinglongScripts/utils.py)
 - [自定义通知](../custom/notifier.py) 与 [工具](../custom/utils.py)

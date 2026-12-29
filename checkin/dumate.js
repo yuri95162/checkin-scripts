@@ -91,7 +91,7 @@ async function runAccount(CRED, NAME) {
   async function call(method, p, body) {
     const r = await req(method, HOST + p, headers(), method === 'POST' ? (body === undefined ? '{}' : body) : null);
     let j = r.json;
-    if (!j) throw new Error('接口返回 HTTP ' + r.status + '：' + r.text.slice(0, 200));
+    if (!j || r.status >= 400) throw new Error('接口返回 HTTP ' + r.status + '：' + r.text.slice(0, 200));
     if (j.success === false) {
       const msg = typeof j.message === 'string' ? j.message : (j.message && (j.message.global || Object.values(j.message)[0])) || '未知错误';
       const err = new Error(msg + '（code ' + j.code + '）');
@@ -119,7 +119,7 @@ async function runAccount(CRED, NAME) {
     await call('POST', '/api/dumate/points/loginBonus', JSON.stringify({ riskContext: {} }));
     const after = await status().catch(function () { return null; });
     const gained = after ? Math.max(0, after.totalPoints - before.totalPoints) : 0;
-    if (after && after.days.indexOf(today) < 0) return fail('领取接口返回成功，但签到表里没有今天，稍后重试');
+    if (!after || (!after.issued && !after.days.includes(today))) return fail('领取接口返回成功，但签到表里没有今天，稍后重试');
     done('签到成功' + (gained ? '，+' + gained + ' 积分' : '') + (after ? '（累计 ' + after.totalPoints + '）' : ''));
   }
 

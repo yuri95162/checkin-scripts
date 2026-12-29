@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const got = require('got');
+const got = require('got').extend({timeout: {request: 20000}});
 
 // ------------------------------------
 

@@ -123,12 +123,29 @@ def load_creds():
     return token, refresh, env_hash
 
 
+def write_private(path, data):
+    import tempfile
+    folder = os.path.dirname(os.path.abspath(path))
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=folder, delete=False, mode="w", encoding="utf-8") as out:
+        try:
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+            out.close()
+            os.replace(out.name, path)
+        finally:
+            out.close()
+            if os.path.exists(out.name):
+                os.unlink(out.name)
+
+
 def save_cache(token, refresh, env_hash):
     try:
-        CACHE_FILE.write_text(json.dumps({
+        write_private(CACHE_FILE, json.dumps({
             "token": token, "refresh_token": refresh, "env_hash": env_hash,
             "updated_at": int(time.time()),
-        }, ensure_ascii=False), encoding="utf-8")
+        }, ensure_ascii=False))
     except Exception as exc:
         print(f"[{NAME}] 缓存写入失败: {exc}")
 
