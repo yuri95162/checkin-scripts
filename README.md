@@ -1,22 +1,22 @@
 # 每日签到脚本集
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![Node](https://img.shields.io/badge/Node.js-22%2B-43853D) ![青龙](https://img.shields.io/badge/青龙-定时任务-087B75)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![Node](https://img.shields.io/badge/Node.js-22%2B-43853D) [![呆呆面板](https://img.shields.io/badge/呆呆面板-DaiDai-5263DF)](docs/daidai.md) ![青龙](https://img.shields.io/badge/青龙-定时任务-087B75)
 
-为青龙面板和本地运行整理的签到、积分查询与通知脚本。按服务选择一个入口，独立配置账号和时间。
+为呆呆面板、青龙面板和本地运行整理的签到、积分查询与通知脚本。按服务选择一个入口，独立配置账号和时间。
 
-[全部任务与变量](docs/tasks.md) · [配置模板](.env.example) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [来源与许可](NOTICE.md)
+[呆呆面板部署](docs/daidai.md) · [全部任务与变量](docs/tasks.md) · [配置模板](.env.example) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [来源与许可](NOTICE.md)
 
 ## 从一个任务开始
 
-以绿联云社区为例，先在青龙面板安装 Python 依赖 `requests`，再添加环境变量 `UGNAS_COOKIE`。填写自己登录后的 Cookie 值，省略 `Cookie:` 前缀。多个账号用换行或 `&&` 分隔。
+以绿联云社区为例，先在面板的依赖管理中安装 Python 依赖 `requests`，再添加环境变量 `UGNAS_COOKIE`。填写自己登录后的 Cookie 值，省略 `Cookie:` 前缀。呆呆面板请在同一条变量里填写多个账号，用换行或 `&&` 分隔。
 
-| 青龙设置 | 填写内容 |
+| 面板设置 | 填写内容 |
 | --- | --- |
 | 任务名称 | 绿联云社区签到 |
 | 任务命令 | `task checkin/ugnas_checkin.py` |
 | 定时规则 | `40 10 * * *`，按面板时区每天 10:40 运行 |
 
-以上路径以仓库根目录为准。青龙订阅若生成了额外目录，请在路径前加上该目录。先手动运行一次，确认显示“签到成功”或“今日已签到”后再启用定时。
+以上路径以仓库根目录为准。面板订阅若生成了额外目录，请在路径前加上该目录。先手动运行一次，确认显示“签到成功”或“今日已签到”后再启用定时。
 
 ## 按服务查找
 

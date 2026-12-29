@@ -42,7 +42,7 @@ npm install --no-save --package-lock=false got@11 tough-cookie crypto-js tunnel
 
 ## 辅助文件与汇总
 
-[每日汇总](../custom/daily_summary.py) 依赖 `DAIDAI_API_BASE` 和 `DAIDAI_TOKEN`，需要对应服务。若设为 10:50，定时表达式为 `50 10 * * *`。
+[每日汇总](../custom/daily_summary.py) 使用[呆呆面板](daidai.md)自动注入的 `DAIDAI_API_BASE` 和 `DAIDAI_TOKEN`。若设为 10:50，定时表达式为 `50 10 * * *`。
 
 以下文件由同目录脚本调用，无需添加定时任务。
 
