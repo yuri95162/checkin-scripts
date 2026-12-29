@@ -1,0 +1,15 @@
+.env*
+!.env.example
+*.pem
+*.key
+*.log
+*.json
+*.db
+*.sqlite*
+*.7z
+*.zip
+*cookie*
+*cache*
+*.pyc
+node_modules/
+logs/
