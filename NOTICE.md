@@ -21,3 +21,5 @@
 - QinglongScripts/EpicFreeGames.py
 - custom/daily_summary.py
 - checkin/chatglm.py 的文件头提及 zhaofan128/auto-checkin 协议，具体代码来源待核实。
+- checkin/sf_daily.py：源码头部注明初始版本来自“拉菲/toulu”公开脚本，具体版本与许可待核实。
+- checkin/wps_daily.py、checkin/rainyun.py、checkin/rainyun_run.py、checkin/haidilao.py、checkin/yonghui.py：来自导入的脚本合集，原作者与许可待核实。

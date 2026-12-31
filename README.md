@@ -36,6 +36,11 @@
 | [QinglongScripts/Bilibili.py](QinglongScripts/Bilibili.py) | 哔哩哔哩签到与可选投币。 | `BILIBILI_COOKIE` |
 | [QinglongScripts/EpicFreeGames.py](QinglongScripts/EpicFreeGames.py) | 查询并推送 Epic 免费游戏信息。 | `EPIC_LOCALE`<br>`EPIC_COUNTRY` |
 | [custom/modelscope_daily.py](custom/modelscope_daily.py) | 魔搭社区每日任务，支持国内站和国际站账号。 | `MODELSCOPE_CN_TOKENS`<br>`MODELSCOPE_INTL_TOKENS` |
+| [checkin/haidilao.py](checkin/haidilao.py) | 海底捞小程序每日签到，支持多账号。 | `HDL` |
+| [checkin/yonghui.py](checkin/yonghui.py) | 永辉生活每日任务（积分签到、成长值、果园等），支持多账号。 | `YHSH` |
+| [checkin/sf_daily.py](checkin/sf_daily.py) | 顺丰速运积分签到与日常任务。 | `SFSY` |
+| [checkin/wps_daily.py](checkin/wps_daily.py) | WPS 每日任务、抽奖与积分统计。 | `WPS_TASK_CK` |
+| [checkin/rainyun.py](checkin/rainyun.py) | 雨云每日签到，需 Chrome 与 Xvfb 虚拟显示。 | `RAINYUN_USER`<br>`RAINYUN_PASS` |
 | [custom/daily_summary.py](custom/daily_summary.py) | 汇总呆呆面板当天启用任务的运行状态并推送通知。 | `DAIDAI_API_BASE`<br>`DAIDAI_TOKEN` |
 
 ### JavaScript 任务入口
@@ -69,6 +74,8 @@
 | [checkin/smzdm/env.js](checkin/smzdm/env.js) | 什么值得买环境配置读取模块。 |
 | [checkin/smzdm/library_task.js](checkin/smzdm/library_task.js) | 什么值得买任务接口与任务处理模块。 |
 | [checkin/smzdm/sendNotify.js](checkin/smzdm/sendNotify.js) | 什么值得买系列通知模块。 |
+| [checkin/rainyun_run.py](checkin/rainyun_run.py) | 雨云签到的 Xvfb 包装入口；无 Xvfb 时回退无头模式运行。 |
+| [checkin/ensure_browser_deps.py](checkin/ensure_browser_deps.py) | Alpine 容器内自检并补装 Xvfb、Chromium、ChromeDriver，可设为面板启动任务。 |
 
 各入口的环境变量、依赖和多账号格式见[任务与配置速查](docs/tasks.md)。
 

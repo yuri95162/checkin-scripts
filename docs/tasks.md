@@ -40,6 +40,18 @@
 npm ci --ignore-scripts
 ```
 
+## 生活与出行
+
+| 入口 | 主要变量 | 说明 |
+| --- | --- | --- |
+| [海底捞](../checkin/haidilao.py) | `HDL` | `openId@uid`，多账号用换行、`&` 或 `#` 分隔 |
+| [永辉生活](../checkin/yonghui.py) | `YHSH` | 抓包得到的完整 URL，多账号换行 |
+| [顺丰速运](../checkin/sf_daily.py) | `SFSY` | 积分页抓包 URL，多账号用 `#` 或换行；每天 1–2 次即可 |
+| [WPS 每日任务](../checkin/wps_daily.py) | `WPS_TASK_CK` | `备注#cookie`，多账号换行；`WPS_SIGN_API` 可覆盖签到签名服务地址 |
+| [雨云](../checkin/rainyun.py) | `RAINYUN_USER`、`RAINYUN_PASS` | 两个变量每行一个账号且行数一致；Linux 建议用 [rainyun_run.py](../checkin/rainyun_run.py) 启动 |
+
+雨云签到需要 `pip install selenium`，并准备 Chrome/ChromeDriver。Linux 用 `python checkin/rainyun_run.py`，脚本会启动 Xvfb 以有头模式完成 Cap PoW；找不到 Xvfb 时回退无头模式，签到可能失败。Alpine 容器可先执行 `apk add --no-cache xvfb chromium chromium-chromedriver`，或把 [ensure_browser_deps.py](../checkin/ensure_browser_deps.py) 设为面板启动任务自动补装。WPS 需要 `pip install loguru`；其任务中心签到依赖 `WPS_SIGN_API` 指向的签名服务，不可用时只跳过签到并标记 ⚠️，不影响其他模块。
+
 ## 辅助文件与汇总
 
 [每日汇总](../custom/daily_summary.py) 使用[呆呆面板](daidai.md)自动注入的 `DAIDAI_API_BASE` 和 `DAIDAI_TOKEN`。若设为 10:50，定时表达式为 `50 10 * * *`。
@@ -49,6 +61,7 @@ MiniMax 和 Trae 需要同目录的 private-cache.cjs。custom 的兼容入口�
 - [青龙通知](../QinglongScripts/notifier.py) 与 [工具](../QinglongScripts/utils.py)
 - [自定义通知](../custom/notifier.py) 与 [工具](../custom/utils.py)
 - 什么值得买的 [bot](../checkin/smzdm/bot.js)、[env](../checkin/smzdm/env.js)、[任务库](../checkin/smzdm/library_task.js) 和 [通知](../checkin/smzdm/sendNotify.js)
+- 雨云包装入口 [rainyun_run.py](../checkin/rainyun_run.py) 与容器依赖自检 [ensure_browser_deps.py](../checkin/ensure_browser_deps.py)
 
 ## 排查顺序
 
