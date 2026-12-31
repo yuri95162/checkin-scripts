@@ -52,7 +52,7 @@ def manga_sign(session, platform="android"):
         ret = session.post(timeout=20, url=url, data={"platform": platform}).json()
         if ret["code"] == 0:
             return "✅ 签到成功"
-        elif ret.get("msg") == "clockin clockin is duplicate":
+        elif "duplicate" in str(ret.get("msg", "")).lower() or "重复签到" in str(ret.get("msg", "")):
             return "✅ 今天已经签到过了"
         else:
             msg = f"❌ 签到失败: {ret.get('msg', '未知错误')}"
@@ -249,8 +249,16 @@ def main():
         log_success(report_msg) if report_ret.get("code") == 0 else log_error(report_msg)
 
         share_ret = share_task(session=session, bili_jct=bili_jct, aid=first.get("aid"))
-        share_msg = f"✅ 分享《{first.get('title')}》成功" if share_ret.get("code") == 0 else "❌ 分享失败"
-        log_success(share_msg) if share_ret.get("code") == 0 else log_error(share_msg)
+        if share_ret.get("code") == 0:
+            share_msg = f"✅ 分享《{first.get('title')}》成功"
+            log_success(share_msg)
+        elif share_ret.get("code") == 71000 or "重复分享" in str(share_ret.get("message", "")):
+            # 每日分享次数有限，重复分享属于正常状态，不算失败
+            share_msg = "✅ 今日已分享过（重复分享）"
+            log_success(share_msg)
+        else:
+            share_msg = f"❌ 分享失败：code={share_ret.get('code')} message={share_ret.get('message', '')}"
+            log_error(share_msg)
     else:
         report_msg = "⚠️ 无视频可观看"; share_msg = "⚠️ 无视频可分享"
         log_warning(report_msg); log_warning(share_msg)
