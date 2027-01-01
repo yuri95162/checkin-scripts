@@ -15,7 +15,6 @@
 | 入口 | 主要变量 | 说明 |
 | --- | --- | --- |
 | [ChatGLM](../checkin/chatglm.py) | `CHATGLM_TOKEN`、`CHATGLM_REFRESH_TOKEN`、`CHECKIN_CHATGLM_SIGN_SECRET` | 刷新缓存保存在本机 |
-| [ima](../checkin/ima.py) | `IMA_UID`、`IMA_GUID`、`IMA_REFRESH_TOKEN` | 账号类型见脚本 |
 | [百度搭子 DuMate](../checkin/dumate.js) | `CHECKIN_DUMATE` | 一个 JSON 数组，每个账号一个对象，可用 `name` 标注账号 |
 | [MiniMax](../checkin/minimax_cn.js) | `CHECKIN_MINIMAX_CN` | JSON |
 | [Qoder](../checkin/qoder.js) | `CHECKIN_QODER` | 一个 JSON 数组，每个账号一个对象，可用 `name` 标注账号 |

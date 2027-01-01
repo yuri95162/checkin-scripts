@@ -29,7 +29,6 @@
 | [checkin/ugnas_checkin.py](checkin/ugnas_checkin.py) | 绿联云社区签到，支持多账号。 | `UGNAS_COOKIE` |
 | [checkin/baiduwangpan.py](checkin/baiduwangpan.py) | 百度网盘签到、成长值与可自动完成的日常任务，支持多账号。 | `BAIDU_COOKIE`<br>`BAIDU_TASK_SIGN_SALT` |
 | [checkin/chatglm.py](checkin/chatglm.py) | ChatGLM 每日签到与令牌刷新。 | `CHATGLM_TOKEN`<br>`CHATGLM_REFRESH_TOKEN`<br>`CHECKIN_CHATGLM_SIGN_SECRET` |
-| [checkin/ima.py](checkin/ima.py) | ima 每日签到。 | `IMA_UID`<br>`IMA_GUID`<br>`IMA_REFRESH_TOKEN` |
 | [checkin/qqmusic_checkin.py](checkin/qqmusic_checkin.py) | QQ 音乐签到及可选日常任务，支持多账号。 | `QQMUSIC_CK`<br>`QQMUSIC_MINA_APPID` |
 | [checkin/workbuddy_daily.py](checkin/workbuddy_daily.py) | WorkBuddy 综合签到任务，支持多账号。 | `WORKBUDDY_REFRESH_TOKEN` |
 | [QinglongScripts/Tieba.py](QinglongScripts/Tieba.py) | 百度贴吧关注贴吧签到，支持多账号。 | `TIEBA_COOKIE`<br>`CHECKIN_TIEBA_SIGN_KEY` |
