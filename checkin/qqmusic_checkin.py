@@ -3414,10 +3414,10 @@ def run_account(account, modules, args, log) -> dict:
                 MODULE_LABELS[key]))
             break
         except QMError as exc:
-            state["ok"] = False
+            # 是否判整号失败由下方 OPTIONAL_MODULES 分支决定：
+            # 月里程碑等可选模块鉴权失败只记警告，不把账号判为失败
             res = Result(key, MODULE_LABELS[key], False, "接口失败：{}".format(str(exc)[:80]))
         except Exception as exc:                    # noqa: BLE001 任何模块炸了都不影响别的
-            state["ok"] = False
             res = Result(key, MODULE_LABELS[key], False, "异常：{}".format(str(exc)[:80]))
             if args.debug:
                 log("异常", traceback.format_exc(limit=3))
