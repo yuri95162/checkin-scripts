@@ -48,7 +48,6 @@
 | --- | --- | --- |
 | [checkin/dumate.js](checkin/dumate.js) | 百度搭子 DuMate 签到，支持多个账号。 | `CHECKIN_DUMATE` |
 | [checkin/minimax_cn.js](checkin/minimax_cn.js) | MiniMax 国内站每日签到。 | `CHECKIN_MINIMAX_CN` |
-| [checkin/qoder.js](checkin/qoder.js) | Qoder 每日积分领取，支持多个账号。 | `CHECKIN_QODER` |
 | [checkin/teleagent_cn.js](checkin/teleagent_cn.js) | TeleAgent 国内站签到。 | `CHECKIN_TELEAGENT_CN` |
 | [checkin/trae_cn.js](checkin/trae_cn.js) | Trae 国内站签到。 | `CHECKIN_TRAE_CN` |
 | [checkin/workbuddy_ai.js](checkin/workbuddy_ai.js) | WorkBuddy 国际站签到。 | `CHECKIN_WORKBUDDY_AI` |

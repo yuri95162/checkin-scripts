@@ -17,7 +17,6 @@
 | [ChatGLM](../checkin/chatglm.py) | `CHATGLM_TOKEN`、`CHATGLM_REFRESH_TOKEN`、`CHECKIN_CHATGLM_SIGN_SECRET` | 刷新缓存保存在本机 |
 | [百度搭子 DuMate](../checkin/dumate.js) | `CHECKIN_DUMATE` | 一个 JSON 数组，每个账号一个对象，可用 `name` 标注账号 |
 | [MiniMax](../checkin/minimax_cn.js) | `CHECKIN_MINIMAX_CN` | JSON |
-| [Qoder](../checkin/qoder.js) | `CHECKIN_QODER` | 一个 JSON 数组，每个账号一个对象，可用 `name` 标注账号 |
 | [TeleAgent](../checkin/teleagent_cn.js) | `CHECKIN_TELEAGENT_CN` | JSON |
 | [Trae](../checkin/trae_cn.js) | `CHECKIN_TRAE_CN` | JSON，设备密钥仅保存在个人环境 |
 | WorkBuddy [国际版](../checkin/workbuddy_ai.js) · [国内版](../checkin/workbuddy_cn.js) | `CHECKIN_WORKBUDDY_AI`、`CHECKIN_WORKBUDDY_CN` | 按站点选择 JSON |
@@ -71,7 +70,7 @@ MiniMax 和 Trae 需要同目录的 private-cache.cjs。custom 的兼容入口�
 
 ## 多账号配置
 
-百度网盘和贴吧使用单个环境变量承载多个账号 Cookie，每行一个 Cookie。DuMate 和 Qoder 使用 JSON 数组，字段结构可直接参考[配置模板](../.env.example)。每个服务只建立一个定时任务，脚本会依次处理数组中的账号，并在日志里显示账号名称或序号。
+百度网盘和贴吧使用单个环境变量承载多个账号 Cookie，每行一个 Cookie。DuMate 使用 JSON 数组，字段结构可直接参考[配置模板](../.env.example)。每个服务只建立一个定时任务，脚本会依次处理数组中的账号，并在日志里显示账号名称或序号。
 
 例如，DuMate 的配置形状如下；请在面板中替换为自己的账号值：
 
@@ -82,7 +81,7 @@ MiniMax 和 Trae 需要同目录的 private-cache.cjs。custom 的兼容入口�
 ]
 ```
 
-从旧版升级时，DuMate 仍会读取 `CHECKIN_DUMATE_2` / `_3`，Qoder 仍会读取 `CHECKIN_QODER_2` / `_3`；后续可把这些账号迁移到新的数组变量。
+从旧版升级时，DuMate 仍会读取 `CHECKIN_DUMATE_2` / `_3`；后续可把这些账号迁移到新的数组变量。
 
 ## 配置与迁移
 
@@ -91,7 +90,7 @@ MiniMax 和 Trae 需要同目录的 private-cache.cjs。custom 的兼容入口�
 | BAIDU_COOKIE_1、BAIDU_COOKIE_2 | 改用 BAIDU_COOKIE，每行一个账号。新变量优先。 |
 | CHECKIN_BAIDUWANGPAN_1_TASK_SIGN_SALT、CHECKIN_BAIDUWANGPAN_2_TASK_SIGN_SALT | 共用时填 BAIDU_TASK_SIGN_SALT。各账号参数不同时保留成对的旧变量，新 Cookie 和共享盐均留空。 |
 | TIEBA_COOKIE_1 | 合并到 TIEBA_COOKIE，每行一个账号，清除旧变量。 |
-| CHECKIN_DUMATE、CHECKIN_QODER 的编号变量 | 把全部账号写成数组，数组优先于编号变量。停用旧任务。 |
+| CHECKIN_DUMATE 的编号变量 | 把全部账号写成数组，数组优先于编号变量。停用旧任务。 |
 | MODELSCOPE_CN_TOKEN、MODELSCOPE_INTL_TOKEN | 单账号仍支持。多账号用对应的 TOKENS 变量，每行一条。 |
 
 签名参数请从自己的原部署配置迁移，模板留空。ChatGLM 需要 CHECKIN_CHATGLM_SIGN_SECRET。什么值得买需要 CHECKIN_SMZDM_SIGN_KEY，签到还需要 CHECKIN_SMZDM_SK_KEY 和 CHECKIN_SMZDM_DEVICE_SALT。
