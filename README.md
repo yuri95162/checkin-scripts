@@ -1,8 +1,14 @@
-# 每日签到脚本集
+# 自动签到脚本集 · WorkBuddy 与 AI 日常任务
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![Node](https://img.shields.io/badge/Node.js-22%2B-43853D) [![呆呆面板](https://img.shields.io/badge/呆呆面板-DaiDai-5263DF)](docs/daidai.md) ![青龙](https://img.shields.io/badge/青龙-定时任务-087B75)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![Node](https://img.shields.io/badge/Node.js-22%2B-43853D) ![WorkBuddy](https://img.shields.io/badge/WorkBuddy-日常任务-4A6CF7) ![AI 日常任务](https://img.shields.io/badge/AI-日常任务%20%26%20签到-8B5CF6) ![自动签到](https://img.shields.io/badge/每日签到-自动签到-10B981) [![呆呆面板](https://img.shields.io/badge/呆呆面板-DaiDai-5263DF)](docs/daidai.md) ![青龙](https://img.shields.io/badge/青龙-定时任务-087B75)
 
-为呆呆面板、青龙面板和本地运行整理的签到、积分查询与通知脚本。支持多账号的脚本只需建立一个任务。详见[配置与迁移](docs/tasks.md)和[更新记录](CHANGELOG.md)。
+一套面向 **WorkBuddy**、AI 工具与常用生活服务的 **每日签到、积分领取与日常任务** 自动化脚本，适配 **呆呆面板**、**青龙面板**，也支持本地定时运行。
+
+- **WorkBuddy 与 AI 场景**：WorkBuddy 综合任务（国际版 / 国内版，支持多账号）、WPS 每日任务、Trae、MiniMax、ChatGLM、TeleAgent、ModelScope 等。
+- **常用服务签到**：百度网盘、百度贴吧、百度搭子、QQ 音乐、哔哩哔哩、顺丰速运、雨云、海底捞、永辉生活、什么值得买、绿联云社区等。
+- **省心维护**：一个服务只需建立一个定时任务，支持多账号、结果自动推送与失败退出码；提供环境变量模板、订阅部署与每日汇总脚本。
+
+> 正在找 **WorkBuddy 自动签到**、**AI 日常任务脚本**、**每日自动签到**、**青龙面板 / 呆呆面板脚本**？可以先看[任务与配置速查](docs/tasks.md)与[呆呆面板部署](docs/daidai.md)，更新内容见[更新记录](CHANGELOG.md)。
 
 [呆呆面板部署](docs/daidai.md) · [全部任务与变量](docs/tasks.md) · [配置模板](.env.example) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [来源与许可](NOTICE.md)
 

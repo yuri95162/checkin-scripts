@@ -8,5 +8,19 @@
     "crypto-js": "4.2.0",
     "tough-cookie": "4.1.4",
     "tunnel": "0.0.6"
-  }
+  },
+  "description": "WorkBuddy 与 AI 日常任务、每日签到自动脚本合集，支持呆呆面板、青龙面板与多账号自动推送通知。",
+  "keywords": [
+    "checkin",
+    "checkin-scripts",
+    "auto-checkin",
+    "daily-checkin",
+    "workbuddy",
+    "ai-tasks",
+    "automation",
+    "qinglong",
+    "daidai-panel",
+    "python",
+    "nodejs"
+  ]
 }
