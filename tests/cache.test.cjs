@@ -17,13 +17,13 @@ test('private cache replacement', () => {
 });
 
 const {spawnSync} = require('node:child_process');
-test('missing credentials fail all three subtasks', () => {
+test('missing credentials fail remaining subtasks', () => {
   const result = spawnSync(process.execPath, ['checkin/smzdm/smzdm_all.js'], {
     env: {PATH: process.env.PATH, CHECKIN_SMZDM_SIGN_KEY:'dummy',
       CHECKIN_SMZDM_SK_KEY:'dummy', CHECKIN_SMZDM_DEVICE_SALT:'dummy'},
     timeout: 15000, encoding:'utf8'
   });
   assert.equal(result.status, 1);
-  assert.match(result.stdout, /失败 3 项/);
-  assert.equal((result.stdout.match(/SMZDM_COOKIE/g) || []).length, 3);
+  assert.match(result.stdout, /失败 2 项/);
+  assert.equal((result.stdout.match(/SMZDM_COOKIE/g) || []).length, 2);
 });
