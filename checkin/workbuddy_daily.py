@@ -5918,6 +5918,9 @@ def _campaign_lottery_draw(s, camp, log, label="年度报告", agree_label=None)
     if not (st == 200 and pf.get("code") in (0, None)):
         if pf.get("code") == 12331:
             log("   ⏭️%s抽奖: 活动已结束（12331）" % label)
+        elif st == 400 and pf.get("code") == 1:
+            # 活动配置还在但抽奖入口未开放/已结束（如旧活动 campaign_202612），不再当作异常告警
+            log("   ⏭️%s抽奖: 抽奖未开放或活动已结束（HTTP 400 code=1），跳过" % label)
         else:
             log("   ⚠️%s: 读取抽奖次数失败（HTTP %s code=%s）"
                 % (label, st, pf.get("code")))
