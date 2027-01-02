@@ -47,6 +47,7 @@ npm ci --ignore-scripts
 | [顺丰速运](../checkin/sf_daily.py) | `SFSY` | 积分页抓包 URL，多账号用 `#` 或换行；每天 1–2 次即可 |
 | [WPS 每日任务](../checkin/wps_daily.py) | `WPS_TASK_CK` | `备注#cookie`，多账号换行；`WPS_SIGN_API` 可覆盖签到签名服务地址 |
 | [雨云](../checkin/rainyun.py) | `RAINYUN_USER`、`RAINYUN_PASS` | 两个变量每行一个账号且行数一致；Linux 建议用 [rainyun_run.py](../checkin/rainyun_run.py) 启动 |
+| [福利吧论坛](../checkin/fuliba.py) | `FULIBA_COOKIE` | 完整 Cookie，多账号每行一个；对应站点 `fuliba_prereg` 预注册签到，连续签到可转正 |
 
 雨云签到需要 `pip install selenium`，并准备 Chrome/ChromeDriver。Linux 用 `python checkin/rainyun_run.py`，脚本会启动 Xvfb 以有头模式完成 Cap PoW；找不到 Xvfb 时回退无头模式，签到可能失败。Alpine 容器可先执行 `apk add --no-cache xvfb chromium chromium-chromedriver`，或把 [ensure_browser_deps.py](../checkin/ensure_browser_deps.py) 设为面板启动任务自动补装。WPS 需要 `pip install loguru`；其任务中心签到依赖 `WPS_SIGN_API` 指向的签名服务，不可用时只跳过签到并标记 ⚠️，不影响其他模块。
 

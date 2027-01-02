@@ -43,6 +43,7 @@
 | [custom/modelscope_daily.py](custom/modelscope_daily.py) | 魔搭社区每日任务，支持国内站和国际站账号。 | `MODELSCOPE_CN_TOKENS`<br>`MODELSCOPE_INTL_TOKENS` |
 | [checkin/haidilao.py](checkin/haidilao.py) | 海底捞小程序每日签到，支持多账号。 | `HDL` |
 | [checkin/yonghui.py](checkin/yonghui.py) | 永辉生活每日任务（积分签到、成长值、果园等），支持多账号。 | `YHSH` |
+| [checkin/fuliba.py](checkin/fuliba.py) | 福利吧论坛（万能的福利吧）预注册签到，连续签到转正。 | `FULIBA_COOKIE` |
 | [checkin/sf_daily.py](checkin/sf_daily.py) | 顺丰速运积分签到与日常任务。 | `SFSY` |
 | [checkin/wps_daily.py](checkin/wps_daily.py) | WPS 每日任务、抽奖与积分统计。 | `WPS_TASK_CK` |
 | [checkin/rainyun.py](checkin/rainyun.py) | 雨云每日签到，需 Chrome 与 Xvfb 虚拟显示。 | `RAINYUN_USER`<br>`RAINYUN_PASS` |
