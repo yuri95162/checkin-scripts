@@ -1246,7 +1246,7 @@ def main():
     env_ck = os.getenv('WPS_TASK_CK', '')
     if not env_ck:
         logger.error("未找到环境变量 WPS_TASK_CK")
-        return
+        return 1
 
     users = []
     for line in env_ck.split('\n'):
@@ -1306,5 +1306,16 @@ def main():
     else:
         logger.info("无有效结果，跳过推送")
 
+    # 失败退出码：账号无效/异常或线程异常都返回 1，避免面板误报成功
+    failed = sum(
+        1 for r in results
+        if not isinstance(r, dict) or str(r.get("status", "")).startswith("❌")
+    )
+    failed += max(0, count - len(results))
+    if failed:
+        logger.error(f"共 {count} 个账号，失败 {failed} 个，退出码 1")
+        return 1
+    return 0
+
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
